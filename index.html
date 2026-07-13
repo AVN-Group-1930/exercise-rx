@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVN Arogya Ayurvedic Hospital — Exercise Prescription</title>
+<style>
+:root{--pri:#1a6847;--pri-l:#e8f5e9;--pri-d:#0d4a2f;--acc:#ff6f00;--danger:#c62828;--bg:#f5f7f5;--card:#fff;--txt:#212121;--txt2:#616161;--bdr:#e0e0e0;--r:12px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt)}
+
+/* Header */
+.hdr{background:linear-gradient(135deg,var(--pri),var(--pri-d));color:#fff;padding:16px 20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.hdr h1{font-size:18px;font-weight:700}.hdr p{font-size:12px;opacity:.85;margin-top:2px}
+.hdr-btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.hdr-btn{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer}
+.hdr-btn:hover{background:rgba(255,255,255,.3)}
+
+/* Steps */
+.steps{display:flex;gap:4px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--bdr)}
+.step{flex:1;text-align:center;padding:6px 4px;font-size:11px;font-weight:600;color:var(--txt2);border-radius:8px;cursor:pointer;transition:.2s}
+.step.active{background:var(--pri-l);color:var(--pri)}.step.done{background:var(--pri);color:#fff}
+.step-n{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;background:var(--bdr);color:var(--txt2);font-size:10px;margin-bottom:2px}
+.step.active .step-n{background:var(--pri);color:#fff}.step.done .step-n{background:#fff;color:var(--pri)}
+
+/* Container */
+.ctr{max-width:800px;margin:0 auto;padding:14px}
+
+/* Screens */
+.scr{display:none}.scr.active{display:block}
+
+/* Forms */
+.frm{background:var(--card);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.frm label{display:block;font-size:12px;font-weight:600;margin-bottom:3px;color:var(--txt2)}
+.frm input,.frm textarea,.frm select{width:100%;padding:9px 11px;border:1.5px solid var(--bdr);border-radius:8px;font-size:14px;margin-bottom:10px;font-family:inherit}
+.frm input:focus,.frm textarea:focus,.frm select:focus{outline:none;border-color:var(--pri)}
+
+/* Body grid */
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.bbtn{background:var(--card);border:2px solid var(--bdr);border-radius:var(--r);padding:14px 6px;text-align:center;cursor:pointer;transition:.2s;font-size:12px;font-weight:600}
+.bbtn:hover,.bbtn.sel{border-color:var(--pri);background:var(--pri-l)}
+.bbtn .ic{font-size:26px;margin-bottom:4px}.bbtn .ct{font-size:10px;color:var(--txt2);font-weight:400;margin-top:2px}
+.bbtn.add-new{border-style:dashed;color:var(--pri)}
+
+/* Exercise cards */
+.exsec{margin-bottom:18px}
+.sec-t{font-size:15px;font-weight:700;color:var(--pri);margin-bottom:10px;padding-bottom:5px;border-bottom:2px solid var(--pri-l);display:flex;align-items:center;justify-content:space-between}
+.sec-t .add-ex-btn{font-size:11px;background:var(--pri);color:#fff;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-weight:600}
+.exc{background:var(--card);border:2px solid var(--bdr);border-radius:var(--r);margin-bottom:10px;overflow:hidden;transition:.2s}
+.exc.sel{border-color:var(--pri);box-shadow:0 2px 8px rgba(26,104,71,.15)}
+.ex-top{display:flex;align-items:center;padding:12px 14px;cursor:pointer;gap:10px}
+.ex-chk{width:22px;height:22px;border:2px solid var(--bdr);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;color:transparent;transition:.2s}
+.exc.sel .ex-chk{background:var(--pri);border-color:var(--pri);color:#fff}
+.ex-inf{flex:1}.ex-nm{font-size:14px;font-weight:600}.ex-ds{font-size:11px;color:var(--txt2);margin-top:1px}
+.ex-tags{display:flex;gap:3px;margin-top:3px;flex-wrap:wrap}
+.ex-tag{font-size:9px;padding:1px 7px;border-radius:10px;background:var(--pri-l);color:var(--pri);font-weight:600}
+.ex-exp{color:var(--txt2);font-size:18px;cursor:pointer;padding:4px}
+.ex-det{display:none;padding:0 14px 14px}.exc.open .ex-det{display:block}
+
+/* Video */
+.vid-row{display:flex;gap:6px;margin-bottom:10px;align-items:center;flex-wrap:wrap}
+.vid-row input{flex:1;min-width:160px;padding:7px 10px;border:1.5px solid var(--bdr);border-radius:7px;font-size:12px}
+.vid-row input:focus{outline:none;border-color:var(--pri)}
+.bsm{padding:6px 12px;border:none;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.byt{background:#f00;color:#fff}.bld{background:var(--pri);color:#fff}
+.vid-ph{background:#f0f0f0;border-radius:8px;padding:24px 14px;text-align:center;margin-bottom:10px;color:var(--txt2);font-size:12px}
+.vid-ph .ic{font-size:32px;margin-bottom:6px}
+.vid-th{position:relative;border-radius:8px;overflow:hidden;margin-bottom:10px;cursor:pointer;display:block;text-decoration:none;background:#000}
+.vid-th img{width:100%;display:block;opacity:.85;transition:.2s}.vid-th:hover img{opacity:1}
+.vid-th .plo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;background:rgba(255,0,0,.85);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.vid-th .plo::after{content:'';border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff;margin-left:3px}
+.vid-th .vl{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;padding:10px;font-size:12px;font-weight:600}
+
+/* Config */
+.cfg{display:flex;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.cfg-i{flex:1;min-width:90px}
+.cfg-i label{font-size:10px;font-weight:600;color:var(--txt2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;display:block}
+.cfg-i input,.cfg-i select{width:100%;padding:7px 9px;border:1.5px solid var(--bdr);border-radius:7px;font-size:13px}
+.cfg-i input:focus,.cfg-i select:focus{outline:none;border-color:var(--pri)}
+
+/* Rename input */
+.rename-row{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.rename-row label{font-size:10px;font-weight:600;color:var(--txt2);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.rename-row input{flex:1;padding:7px 9px;border:1.5px solid var(--bdr);border-radius:7px;font-size:13px}
+.rename-row input:focus{outline:none;border-color:var(--pri)}
+
+/* Notes & boxes */
+.notes{width:100%;padding:8px;border:1.5px solid var(--bdr);border-radius:7px;font-size:13px;min-height:50px;resize:vertical;font-family:inherit;margin-top:6px}
+.notes:focus{outline:none;border-color:var(--pri)}
+.ibox{background:#e3f2fd;border:1px solid #90caf9;border-radius:8px;padding:10px;margin-top:6px}
+.ibox h4{color:#1565c0;font-size:12px;margin-bottom:4px}.ibox p{font-size:12px;color:#0d47a1}
+.sbox{background:#ffebee;border:1px solid #ef9a9a;border-radius:8px;padding:10px;margin-top:6px}
+.sbox h4{color:var(--danger);font-size:12px;margin-bottom:4px}.sbox ul{padding-left:16px;font-size:12px;color:#b71c1c}.sbox li{margin-bottom:2px}
+
+/* Buttons */
+.btn{padding:12px 24px;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-p{background:var(--pri);color:#fff}.btn-p:hover{background:var(--pri-d)}
+.btn-o{background:transparent;border:2px solid var(--pri);color:var(--pri)}.btn-o:hover{background:var(--pri-l)}
+.btn-w{background:#25D366;color:#fff}.btn-w:hover{background:#1da851}
+.btn-blk{width:100%;justify-content:center}
+.btn-grp{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+
+/* Preview */
+.pcard{background:var(--card);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.phdr{text-align:center;margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid var(--pri-l)}
+.phdr h2{color:var(--pri);font-size:17px}.phdr p{font-size:12px;color:var(--txt2);margin-top:3px}
+.pex{border:1px solid var(--bdr);border-radius:10px;padding:12px;margin-bottom:10px}
+.pex h3{font-size:14px;color:var(--pri-d);margin-bottom:3px}.pex .meta{font-size:12px;margin-bottom:5px}.pex .meta strong{color:var(--pri)}
+.pstop{background:#fff3e0;border-radius:8px;padding:8px 12px;margin-top:6px;font-size:12px}.pstop strong{color:var(--danger)}
+.gprec{background:#ffebee;border-radius:var(--r);padding:14px;margin-bottom:14px}
+.gprec h3{color:var(--danger);font-size:14px;margin-bottom:6px}.gprec ul{padding-left:16px;font-size:12px}.gprec li{margin-bottom:3px}
+
+/* Modals */
+.mo{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:16px}
+.mo.show{display:flex}
+.md{background:#fff;border-radius:16px;padding:22px;max-width:420px;width:100%;max-height:80vh;overflow-y:auto}
+.md h3{font-size:17px;margin-bottom:14px}
+.md.wide{max-width:650px}
+.sh-opts{display:flex;flex-direction:column;gap:8px}
+.sh-btn{padding:12px 14px;border:1.5px solid var(--bdr);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;background:#fff;transition:.2s}
+.sh-btn:hover{background:var(--bg)}.sh-btn .si{font-size:20px}
+
+/* Video Library */
+.vls{margin-bottom:16px}.vls h4{font-size:13px;color:var(--pri);margin-bottom:6px;padding-bottom:3px;border-bottom:2px solid var(--pri-l)}
+.vlr{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.vlr label{font-size:12px;font-weight:600;min-width:130px;flex-shrink:0}
+.vlr input{flex:1;padding:6px 8px;border:1.5px solid var(--bdr);border-radius:6px;font-size:11px}
+.vlr input:focus{outline:none;border-color:var(--pri)}
+.vlr .vs{width:18px;font-size:13px;text-align:center;flex-shrink:0}
+.vlr .vsr{padding:4px 6px;border:none;background:#f00;color:#fff;border-radius:4px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+
+/* Add-new modals */
+.add-frm label{display:block;font-size:12px;font-weight:600;margin-bottom:3px;color:var(--txt2)}
+.add-frm input,.add-frm textarea,.add-frm select{width:100%;padding:9px 11px;border:1.5px solid var(--bdr);border-radius:8px;font-size:14px;margin-bottom:10px;font-family:inherit}
+.add-frm input:focus,.add-frm textarea:focus{outline:none;border-color:var(--pri)}
+
+/* Toast */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 22px;border-radius:10px;font-size:13px;z-index:300;display:none}
+.toast.show{display:block;animation:fiu .3s}
+@keyframes fiu{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* Footer */
+.ftnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bdr);padding:10px 20px;display:flex;gap:10px;z-index:100;max-width:800px;margin:0 auto}
+.ftnav .btn{flex:1;justify-content:center;padding:11px}
+.spacer{height:75px}
+
+@media(max-width:480px){.bgrid{grid-template-columns:repeat(2,1fr)}.cfg{flex-direction:column}.btn-grp{flex-direction:column}.vlr{flex-wrap:wrap}.vlr label{min-width:100px}}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="hdr">
+    <h1>Exercise Prescription Builder</h1>
+    <p>AVN Arogya Ayurvedic Hospital — Physiotherapy Department</p>
+    <div class="hdr-btns">
+      <button class="hdr-btn" onclick="openVideoLibrary()">🎬 Master Setup</button>
+      <button class="hdr-btn" onclick="openAddRegion()">➕ Add Body Region</button>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step active" onclick="goTo(1)"><div class="step-n">1</div><br>Patient</div>
+    <div class="step" onclick="goTo(2)"><div class="step-n">2</div><br>Body Part</div>
+    <div class="step" onclick="goTo(3)"><div class="step-n">3</div><br>Exercises</div>
+    <div class="step" onclick="goTo(4)"><div class="step-n">4</div><br>Preview</div>
+  </div>
+
+  <div class="ctr">
+    <!-- Step 1: Patient -->
+    <div class="scr active" id="s1">
+      <div class="frm">
+        <label>Patient Name *</label>
+        <input type="text" id="pName" placeholder="Full name">
+        <label>Age / Gender</label>
+        <input type="text" id="pAge" placeholder="e.g. 45 / Male">
+        <label>Diagnosis / Condition</label>
+        <input type="text" id="pDiag" placeholder="e.g. Cervical spondylosis">
+        <label>Special Instructions (optional)</label>
+        <textarea id="pNotes" rows="2" placeholder="Precautions, comorbidities..."></textarea>
+        <label>Prescribed by</label>
+        <input type="text" id="drName" value="Dr. Ramesh R Varier">
+        <label>Date</label>
+        <input type="date" id="rxDate">
+      </div>
+    </div>
+    <!-- Step 2: Body Part -->
+    <div class="scr" id="s2">
+      <p style="font-size:13px;color:var(--txt2);margin-bottom:10px;font-weight:600">Select body region(s):</p>
+      <div class="bgrid" id="bodyGrid"></div>
+    </div>
+    <!-- Step 3: Exercises -->
+    <div class="scr" id="s3"><div id="exList"></div></div>
+    <!-- Step 4: Preview -->
+    <div class="scr" id="s4"><div id="preview"></div></div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="ftnav">
+    <button class="btn btn-o" id="prevBtn" onclick="prev()" style="display:none">Back</button>
+    <button class="btn btn-p" id="nextBtn" onclick="next()">Next →</button>
+  </div>
+</div>
+
+<!-- Video Library Modal -->
+<div class="mo" id="vlibMo">
+  <div class="md wide">
+    <h3>🎬 Exercise & Video Master Setup</h3>
+    <p style="font-size:12px;color:var(--txt2);margin-bottom:14px">Add body regions, exercises, and paste YouTube URLs here. Everything is saved permanently and auto-loads for every prescription.</p>
+    <div id="vlibContent"></div>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn btn-p" onclick="saveVlib()">Save All</button>
+      <button class="btn btn-o" onclick="closeVlib()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Share Modal -->
+<div class="mo" id="shareMo">
+  <div class="md">
+    <h3>Share Exercise Plan</h3>
+    <div class="sh-opts">
+      <button class="sh-btn" onclick="shareWA()"><span class="si">💬</span>Share via WhatsApp</button>
+      <button class="sh-btn" onclick="copyText()"><span class="si">🔗</span>Copy to Clipboard</button>
+      <button class="sh-btn" onclick="dlHTML()"><span class="si">📄</span>Download as HTML</button>
+      <button class="sh-btn" onclick="printPlan()"><span class="si">🖨️</span>Print</button>
+      <button class="sh-btn" style="color:var(--txt2)" onclick="closeMo('shareMo')"><span class="si">✕</span>Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Body Region Modal -->
+<div class="mo" id="addRegMo">
+  <div class="md">
+    <h3>➕ Add Body Region</h3>
+    <div class="add-frm">
+      <label>Region Name *</label>
+      <input type="text" id="newRegName" placeholder="e.g. Whole Body, Upper Body, Core">
+      <label>Icon (emoji)</label>
+      <input type="text" id="newRegIcon" placeholder="e.g. 🏃" value="🏋️" maxlength="4">
+    </div>
+    <div style="display:flex;gap:10px;margin-top:10px">
+      <button class="btn btn-p" onclick="addRegion()">Add Region</button>
+      <button class="btn btn-o" onclick="closeMo('addRegMo')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Exercise Modal -->
+<div class="mo" id="addExMo">
+  <div class="md wide">
+    <h3>➕ Add Exercise</h3>
+    <div class="add-frm">
+      <label>Exercise Name *</label>
+      <input type="text" id="newExName" placeholder="e.g. Surya Namaskar, Wall Push-ups">
+      <label>Description</label>
+      <input type="text" id="newExDesc" placeholder="Brief description of what this exercise does">
+      <label>Instructions</label>
+      <textarea id="newExInstr" rows="3" placeholder="Step-by-step instructions for the patient..."></textarea>
+      <label>Tags (comma-separated)</label>
+      <input type="text" id="newExTags" placeholder="e.g. Strengthening, Balance, Flexibility">
+      <label>Stop Conditions (one per line)</label>
+      <textarea id="newExStop" rows="3" placeholder="Sharp pain&#10;Dizziness&#10;Numbness or tingling"></textarea>
+      <label>YouTube Video URL (optional)</label>
+      <input type="text" id="newExVideo" placeholder="https://www.youtube.com/watch?v=...">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div style="flex:1;min-width:80px"><label>Default Reps</label><input type="number" id="newExReps" value="10" min="1"></div>
+        <div style="flex:1;min-width:80px"><label>Default Sets</label><input type="number" id="newExSets" value="3" min="1"></div>
+        <div style="flex:1;min-width:80px"><label>Hold (sec)</label><input type="number" id="newExHold" value="0" min="0"></div>
+      </div>
+    </div>
+    <input type="hidden" id="newExRegion">
+    <div style="display:flex;gap:10px;margin-top:10px">
+      <button class="btn btn-p" onclick="addExercise()">Add Exercise</button>
+      <button class="btn btn-o" onclick="closeMo('addExMo')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== DEFAULT EXERCISE DATABASE =====
+const defaultDB = {
+  neck:{label:"Neck",icon:"🦒",exercises:[
+    {id:"neck1",name:"Chin Tucks",desc:"Strengthens deep neck flexors, corrects forward head posture",video:"",tags:["Posture","Strengthening"],defaultReps:10,defaultSets:3,defaultHold:5,instructions:"Sit or stand tall. Gently draw your chin straight back, creating a double chin. Hold for the prescribed duration. Return to neutral. Keep your eyes level.",stopConditions:["Sharp or shooting pain down the arm","Dizziness or lightheadedness","Numbness or tingling in fingers","Worsening headache"]},
+    {id:"neck2",name:"Neck Isometric Exercises",desc:"Strengthens neck muscles without movement — safe for acute pain",video:"",tags:["Strengthening","Isometric"],defaultReps:5,defaultSets:3,defaultHold:10,instructions:"Place your palm on your forehead and press gently while resisting with your neck muscles. Repeat for each direction: forward, backward, and both sides. No actual head movement should occur.",stopConditions:["Sharp pain in neck or shoulder","Radiating pain to arms","Dizziness","Increased headache"]},
+    {id:"neck3",name:"Upper Trapezius Stretch",desc:"Relieves neck and shoulder tension, reduces muscle spasm",video:"",tags:["Stretching","Pain Relief"],defaultReps:3,defaultSets:2,defaultHold:30,instructions:"Sit tall. Tilt your head to one side, bringing the ear toward the shoulder. Gently apply pressure with your hand. Repeat on both sides.",stopConditions:["Sharp pain","Radiating pain","Dizziness or nausea","Numbness in arm or hand"]},
+    {id:"neck4",name:"Neck Range of Motion",desc:"Gentle movements to maintain or restore neck mobility",video:"",tags:["Mobility","Warm-up"],defaultReps:10,defaultSets:2,defaultHold:0,instructions:"Slowly turn head left and right, then tilt ear to each shoulder, then look up and down. Move only within a pain-free range.",stopConditions:["Dizziness or vertigo","Sharp pain","Crunching/grinding with pain","Visual disturbances"]},
+    {id:"neck5",name:"Levator Scapulae Stretch",desc:"Targets muscle connecting neck to shoulder blade — key for desk workers",video:"",tags:["Stretching","Desk Relief"],defaultReps:3,defaultSets:2,defaultHold:30,instructions:"Turn head 45° to one side. Look down toward your armpit. Gently pull head forward with your hand. Repeat on both sides.",stopConditions:["Sharp pain","Radiating symptoms","Numbness or tingling"]}
+  ]},
+  shoulder:{label:"Shoulder",icon:"💪",exercises:[
+    {id:"sh1",name:"Pendulum Exercises",desc:"Gentle shoulder mobilization — ideal for frozen shoulder",video:"",tags:["Mobility","Gentle"],defaultReps:20,defaultSets:3,defaultHold:0,instructions:"Lean forward, supporting yourself with unaffected arm. Let affected arm hang freely. Gently swing in small circles, forward-back and side-to-side.",stopConditions:["Sharp catching pain","Feeling of shoulder slipping out","Significant swelling"]},
+    {id:"sh2",name:"Wall Slides / Finger Walking",desc:"Progressive shoulder flexion — improves overhead reach",video:"",tags:["Mobility","Progressive"],defaultReps:10,defaultSets:3,defaultHold:5,instructions:"Stand facing a wall. Walk fingers up as high as comfortable. Hold at top. Walk back down. Go higher each session.",stopConditions:["Sharp pain in shoulder joint","Pain that persists after stopping","Feeling of instability"]},
+    {id:"sh3",name:"External Rotation with Band",desc:"Strengthens rotator cuff — essential for shoulder stability",video:"",tags:["Strengthening","Rotator Cuff"],defaultReps:12,defaultSets:3,defaultHold:2,instructions:"Stand with elbow bent 90° and tucked to side. Hold a resistance band. Rotate forearm outward, keeping elbow pinned. Slowly return.",stopConditions:["Pain deep in shoulder","Clicking with pain","Weakness or inability to hold","Numbness in hand"]},
+    {id:"sh4",name:"Shoulder Blade Squeezes",desc:"Strengthens scapular stabilizers — corrects rounded shoulders",video:"",tags:["Posture","Strengthening"],defaultReps:15,defaultSets:3,defaultHold:5,instructions:"Sit or stand. Squeeze shoulder blades together as if holding a pencil between them. Hold, then release. Keep shoulders down.",stopConditions:["Pain between shoulder blades that worsens","Radiating pain to arms","Sharp cervical pain"]},
+    {id:"sh5",name:"Cross-Body Shoulder Stretch",desc:"Stretches posterior shoulder capsule and deltoid",video:"",tags:["Stretching","Flexibility"],defaultReps:3,defaultSets:2,defaultHold:30,instructions:"Bring one arm across your chest. Use the other hand to gently pull it closer. Feel stretch at back of shoulder. Repeat both sides.",stopConditions:["Sharp anterior shoulder pain","Pain at top of shoulder","Clicking or catching"]}
+  ]},
+  upper_back:{label:"Upper Back",icon:"🔙",exercises:[
+    {id:"ub1",name:"Thoracic Extension over Roller",desc:"Mobilizes stiff thoracic spine — great for desk workers",video:"",tags:["Mobility","Desk Relief"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Place foam roller under upper back. Support head with hands. Gently extend backward over roller. Roll to different segments.",stopConditions:["Sharp pain in spine","Radiating pain to chest or arms","Numbness or tingling","Difficulty breathing"]},
+    {id:"ub2",name:"Cat-Cow Stretch",desc:"Rhythmic spinal mobilization — warms up entire spine",video:"",tags:["Mobility","Warm-up"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Hands and knees. Inhale: drop belly, lift head (Cow). Exhale: round back, tuck chin (Cat). Move smoothly with breath.",stopConditions:["Sharp localized pain","Wrist pain (modify to forearms)","Dizziness","Increased back pain after"]},
+    {id:"ub3",name:"Seated Thoracic Rotation",desc:"Improves rotational mobility of upper spine",video:"",tags:["Mobility","Rotation"],defaultReps:10,defaultSets:3,defaultHold:3,instructions:"Sit tall with arms crossed. Rotate upper body to one side, keeping hips forward. Hold, return. Repeat other side.",stopConditions:["Sharp spinal pain","Radiating pain to ribs","Numbness","Increased pain after"]},
+    {id:"ub4",name:"Prone Y-T-W Raises",desc:"Strengthens postural muscles of upper back",video:"",tags:["Strengthening","Posture"],defaultReps:8,defaultSets:3,defaultHold:3,instructions:"Lie face down. Lift arms into Y, then T, then W positions. Hold each. Thumbs pointing up throughout.",stopConditions:["Lower back pain","Sharp shoulder pain","Neck strain","Inability to maintain form"]}
+  ]},
+  lower_back:{label:"Lower Back",icon:"⬇️",exercises:[
+    {id:"lb1",name:"Knee-to-Chest Stretch",desc:"Gently stretches lower back and decompresses lumbar spine",video:"",tags:["Stretching","Pain Relief"],defaultReps:5,defaultSets:3,defaultHold:20,instructions:"Lie on back, knees bent. Bring one knee toward chest, holding behind thigh. Hold. Switch legs. Then both together.",stopConditions:["Increased leg pain or sciatica","Sharp spinal pain","Numbness or tingling in legs","Loss of bladder/bowel control — seek emergency care"]},
+    {id:"lb2",name:"Pelvic Tilts",desc:"Activates core stabilizers and relieves lower back tension",video:"",tags:["Core","Stabilization"],defaultReps:15,defaultSets:3,defaultHold:5,instructions:"Lie on back, knees bent, feet flat. Flatten lower back against floor by tightening abs and tilting pelvis. Hold, release.",stopConditions:["Increased back pain","Radiating leg pain","Hip pain that worsens"]},
+    {id:"lb3",name:"Bird-Dog Exercise",desc:"Core and back stabilization — gold standard for lumbar rehab",video:"",tags:["Core","Strengthening","Balance"],defaultReps:10,defaultSets:3,defaultHold:5,instructions:"Hands and knees. Extend right arm forward and left leg backward simultaneously. Hold, keeping back flat. Switch sides.",stopConditions:["Sharp back pain","Loss of balance with pain","Radiating leg pain","Worsening symptoms after"]},
+    {id:"lb4",name:"McKenzie Press-Up",desc:"Centralizes disc pain — key exercise for disc herniation",video:"",tags:["Extension","Disc"],defaultReps:10,defaultSets:5,defaultHold:3,instructions:"Lie face down. Press upper body up, keeping hips on floor. Straighten elbows as far as comfortable. Pain should centralize (move toward spine).",stopConditions:["Pain spreading further into leg","Increased numbness in legs","Sharp increase in back pain","Any bowel/bladder changes"]},
+    {id:"lb5",name:"Bridges",desc:"Strengthens glutes and lower back — improves spinal support",video:"",tags:["Strengthening","Glutes"],defaultReps:12,defaultSets:3,defaultHold:5,instructions:"Lie on back, knees bent. Squeeze glutes, lift hips until body forms straight line from shoulders to knees. Hold, lower slowly.",stopConditions:["Sharp back pain","Hamstring cramping","Knee pain","Increased sciatica"]}
+  ]},
+  hip:{label:"Hip",icon:"🦴",exercises:[
+    {id:"hip1",name:"Hip Flexor Stretch",desc:"Releases tight hip flexors — essential for prolonged sitting",video:"",tags:["Stretching","Flexibility"],defaultReps:3,defaultSets:2,defaultHold:30,instructions:"Kneel on one knee, other foot in front. Push hips forward gently. Keep trunk upright. Hold, breathe. Switch sides.",stopConditions:["Sharp groin pain","Catching or locking in hip","Pain in kneecap","Numbness in thigh"]},
+    {id:"hip2",name:"Clamshells",desc:"Strengthens hip abductors and external rotators",video:"",tags:["Strengthening","Stability"],defaultReps:15,defaultSets:3,defaultHold:2,instructions:"Lie on side, knees bent 45°. Keep feet together, open top knee like a clamshell. Don't let pelvis roll. Slowly close.",stopConditions:["Sharp hip or groin pain","Clicking with pain","Lower back pain during exercise"]},
+    {id:"hip3",name:"Piriformis Stretch",desc:"Relieves sciatica-like symptoms",video:"",tags:["Stretching","Sciatic Relief"],defaultReps:3,defaultSets:2,defaultHold:30,instructions:"Lie on back. Cross affected leg over opposite knee (figure-4). Pull uncrossed leg toward chest. Feel deep stretch in buttock.",stopConditions:["Increased sciatic pain down leg","Sharp hip joint pain","Numbness or tingling in foot"]},
+    {id:"hip4",name:"Standing Hip Abduction",desc:"Strengthens outer hip — improves walking stability",video:"",tags:["Strengthening","Balance"],defaultReps:12,defaultSets:3,defaultHold:2,instructions:"Stand holding chair. Lift one leg straight out to side. Don't lean. Slowly lower. Keep toes pointing forward.",stopConditions:["Hip joint pain","Loss of balance","Lower back pain","Groin pain"]}
+  ]},
+  knee:{label:"Knee",icon:"🦵",exercises:[
+    {id:"kn1",name:"Straight Leg Raises",desc:"Strengthens quads without bending knee — safe for most conditions",video:"",tags:["Strengthening","Quad"],defaultReps:15,defaultSets:3,defaultHold:5,instructions:"Lie on back, one knee bent, other leg straight. Tighten thigh, lift straight leg 12 inches. Hold, lower slowly.",stopConditions:["Sharp knee pain","Hip pain","Lower back pain","Significant swelling after"]},
+    {id:"kn2",name:"Wall Sits",desc:"Isometric quad strengthening — builds endurance",video:"",tags:["Strengthening","Isometric"],defaultReps:5,defaultSets:3,defaultHold:15,instructions:"Back against wall. Slide down to 45-60° knee bend. Hold. Knees above ankles, not past toes.",stopConditions:["Sharp knee pain","Knee giving way","Pain behind kneecap","Increased swelling"]},
+    {id:"kn3",name:"Hamstring Curls (Standing)",desc:"Strengthens hamstrings — important for knee stability",video:"",tags:["Strengthening","Hamstring"],defaultReps:12,defaultSets:3,defaultHold:2,instructions:"Stand holding chair. Bend one knee, bringing heel toward buttock. Slowly lower. Add ankle weights for progression.",stopConditions:["Pain behind knee","Cramping that doesn't resolve","Knee instability or locking"]},
+    {id:"kn4",name:"Quad Sets",desc:"Isometric quad activation — first-line after knee injury/surgery",video:"",tags:["Activation","Post-Surgery"],defaultReps:10,defaultSets:5,defaultHold:10,instructions:"Sit with leg straight. Place rolled towel under knee. Press knee down into towel by tightening thigh. Hold, release.",stopConditions:["Increased swelling","Sharp joint pain","Inability to activate muscle"]},
+    {id:"kn5",name:"Step-Ups",desc:"Functional strengthening — mimics stair climbing",video:"",tags:["Functional","Strengthening"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Stand before a step (15-20cm). Step up with affected leg, straighten fully, step back down slowly. Use railing if needed.",stopConditions:["Knee giving way","Sharp pain going up or down","Significant swelling afterward","Loss of balance"]}
+  ]},
+  ankle:{label:"Ankle / Foot",icon:"🦶",exercises:[
+    {id:"ank1",name:"Ankle Alphabet",desc:"Full ROM exercise — great for sprains and stiffness",video:"",tags:["Mobility","Recovery"],defaultReps:2,defaultSets:3,defaultHold:0,instructions:"Sit with leg extended. Using big toe as a pen, trace each letter of the alphabet in the air.",stopConditions:["Sharp ankle pain","Significant swelling increase","Instability or giving way"]},
+    {id:"ank2",name:"Calf Raises",desc:"Strengthens calf muscles and Achilles tendon",video:"",tags:["Strengthening","Achilles"],defaultReps:15,defaultSets:3,defaultHold:2,instructions:"Stand hip-width apart, holding wall. Rise onto toes, lifting heels high. Hold. Lower slowly (3 seconds down).",stopConditions:["Sharp Achilles tendon pain","Cramping that doesn't resolve","Ankle joint pain","Increased swelling"]},
+    {id:"ank3",name:"Towel Scrunches",desc:"Strengthens intrinsic foot muscles — helps plantar fasciitis",video:"",tags:["Strengthening","Plantar Fascia"],defaultReps:15,defaultSets:3,defaultHold:0,instructions:"Sit with feet on towel on floor. Scrunch towel toward you using only toes. Spread toes and repeat.",stopConditions:["Increased plantar fascia pain","Cramping in arch","Pain in toes"]},
+    {id:"ank4",name:"Single Leg Balance",desc:"Proprioception training — prevents re-injury",video:"",tags:["Balance","Proprioception"],defaultReps:5,defaultSets:3,defaultHold:30,instructions:"Stand on affected foot near wall. Maintain balance. Progress: eyes open → eyes closed → unstable surface.",stopConditions:["Ankle giving way repeatedly","Sharp pain","Significant swelling","Inability to bear weight"]}
+  ]},
+  wrist:{label:"Wrist / Hand",icon:"✋",exercises:[
+    {id:"wr1",name:"Wrist Flexor & Extensor Stretches",desc:"Relieves forearm tension — essential for carpal tunnel",video:"",tags:["Stretching","RSI Relief"],defaultReps:3,defaultSets:3,defaultHold:30,instructions:"Extend arm forward. Flexor stretch: pull fingers back. Extensor stretch: push hand down. Do both directions.",stopConditions:["Sharp wrist pain","Increased tingling or numbness","Pain shooting up forearm"]},
+    {id:"wr2",name:"Grip Strengthening",desc:"Builds grip strength for daily function",video:"",tags:["Strengthening","Grip"],defaultReps:15,defaultSets:3,defaultHold:5,instructions:"Squeeze stress ball or rolled towel as hard as comfortable. Hold. Release slowly. Also practice finger spreads against rubber band.",stopConditions:["Wrist joint pain","Finger joint swelling","Increased carpal tunnel symptoms","Thumb pain"]},
+    {id:"wr3",name:"Tendon Gliding Exercises",desc:"Promotes smooth tendon movement — prevents adhesions",video:"",tags:["Mobility","Nerve"],defaultReps:10,defaultSets:3,defaultHold:3,instructions:"Start with fingers straight. Move through: straight → hook fist → full fist → tabletop → straight fist → straight. Hold each.",stopConditions:["Locking or triggering of fingers","Sharp tendon pain","Increased swelling","New numbness"]}
+  ]},
+  elbow:{label:"Elbow",icon:"💪",exercises:[
+    {id:"el1",name:"Tyler Twist (Eccentric Wrist Extension)",desc:"Gold standard for tennis elbow rehab",video:"",tags:["Strengthening","Tennis Elbow"],defaultReps:15,defaultSets:3,defaultHold:0,instructions:"Hold FlexBar or resistance bar. Extend affected wrist at top. Slowly lower by allowing wrist to flex under resistance. Key is slow eccentric phase.",stopConditions:["Sharp elbow pain during exercise","Pain persisting >2 hours after","Swelling or warmth at elbow","Numbness in hand"]},
+    {id:"el2",name:"Supination / Pronation with Weight",desc:"Strengthens forearm rotators",video:"",tags:["Strengthening","Forearm"],defaultReps:12,defaultSets:3,defaultHold:0,instructions:"Hold light dumbbell vertically. Rest forearm on table, hand over edge. Slowly rotate palm-up and palm-down.",stopConditions:["Elbow pain that worsens","Wrist pain","Loss of grip during exercise"]},
+    {id:"el3",name:"Bicep Curl with Slow Negative",desc:"Strengthens elbow flexors with eccentric control",video:"",tags:["Strengthening","Progressive"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Hold light weight. Curl up for 2 seconds, then lower very slowly for 4-5 seconds. Start with comfortable weight.",stopConditions:["Sharp elbow pain","Bicep tendon pain","Tingling in forearm or hand"]}
+  ]}
+};
+
+// ===== STATE =====
+let DB = {};
+let curStep = 1;
+let selParts = [];
+let selEx = {}; // {exId: {reps,sets,hold,frequency,notes,videoId,videoUrl,displayName}}
+let vlib = {};
+let customRegions = {};
+let customExercises = {};
+let nextCustomId = 1;
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('rxDate').valueAsDate = new Date();
+  loadAll();
+  rebuildDB();
+  renderGrid();
+});
+
+function loadAll() {
+  try { vlib = JSON.parse(localStorage.getItem('avn_vlib') || '{}'); } catch(e) { vlib = {}; }
+  try { customRegions = JSON.parse(localStorage.getItem('avn_regions') || '{}'); } catch(e) { customRegions = {}; }
+  try { customExercises = JSON.parse(localStorage.getItem('avn_exercises') || '{}'); } catch(e) { customExercises = {}; }
+  try { nextCustomId = parseInt(localStorage.getItem('avn_nextId') || '1'); } catch(e) { nextCustomId = 1; }
+}
+
+function saveAll() {
+  try {
+    localStorage.setItem('avn_vlib', JSON.stringify(vlib));
+    localStorage.setItem('avn_regions', JSON.stringify(customRegions));
+    localStorage.setItem('avn_exercises', JSON.stringify(customExercises));
+    localStorage.setItem('avn_nextId', String(nextCustomId));
+  } catch(e) {}
+}
+
+function rebuildDB() {
+  DB = JSON.parse(JSON.stringify(defaultDB));
+  // Merge custom regions
+  for (const [key, reg] of Object.entries(customRegions)) {
+    DB[key] = { label: reg.label, icon: reg.icon, exercises: [] };
+  }
+  // Merge custom exercises into their regions
+  for (const [id, ex] of Object.entries(customExercises)) {
+    if (DB[ex.region]) DB[ex.region].exercises.push(ex);
+  }
+  // Apply video library
+  for (const [exId, data] of Object.entries(vlib)) {
+    for (const reg of Object.values(DB)) {
+      const ex = reg.exercises.find(e => e.id === exId);
+      if (ex && data.videoId) { ex.video = data.videoId; ex._vurl = data.videoUrl || ''; }
+    }
+  }
+}
+
+// ===== HELPERS =====
+function ytId(url) {
+  if (!url) return null;
+  const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/) || url.match(/^([a-zA-Z0-9_-]{11})$/);
+  return m ? m[1] : null;
+}
+function ytLink(vid, raw) {
+  if (raw && raw.includes('/shorts/')) return 'https://www.youtube.com/shorts/' + vid;
+  return 'https://www.youtube.com/watch?v=' + vid;
+}
+function findEx(id) {
+  for (const r of Object.values(DB)) { const e = r.exercises.find(x => x.id === id); if (e) return e; }
+  return null;
+}
+function findRegion(exId) {
+  for (const [k, r] of Object.entries(DB)) { if (r.exercises.find(e => e.id === exId)) return r; }
+  return null;
+}
+function freqLabel(f) {
+  return {once_daily:'Once daily',twice_daily:'Twice daily',thrice_daily:'3 times daily',alternate_days:'Alternate days',weekly_3:'3 times/week'}[f] || f;
+}
+function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
+function closeMo(id) { document.getElementById(id).classList.remove('show'); }
+function openMo(id) { document.getElementById(id).classList.add('show'); }
+
+// ===== BODY GRID =====
+function renderGrid() {
+  const g = document.getElementById('bodyGrid');
+  g.innerHTML = '';
+  for (const [k, r] of Object.entries(DB)) {
+    const vc = r.exercises.filter(e => !!e.video).length;
+    const vl = vc === r.exercises.length && r.exercises.length > 0 ? '✅ all videos' : vc > 0 ? `🎬 ${vc}/${r.exercises.length}` : `${r.exercises.length} exercises`;
+    const d = document.createElement('div');
+    d.className = 'bbtn' + (selParts.includes(k) ? ' sel' : '');
+    d.innerHTML = `<div class="ic">${r.icon}</div>${r.label}<div class="ct">${vl}</div>`;
+    d.onclick = () => { const i = selParts.indexOf(k); if (i >= 0) selParts.splice(i, 1); else selParts.push(k); renderGrid(); };
+    g.appendChild(d);
+  }
+}
+
+// ===== EXERCISE LIST =====
+function renderEx() {
+  const list = document.getElementById('exList');
+  if (selParts.length === 0) { list.innerHTML = '<div class="vid-ph"><div class="ic" style="font-size:40px">🔙</div>Go back and select at least one body region</div>'; return; }
+  list.innerHTML = '';
+  selParts.forEach(pk => {
+    const reg = DB[pk];
+    if (!reg) return;
+    const sec = document.createElement('div');
+    sec.className = 'exsec';
+    sec.innerHTML = `<div class="sec-t"><span>${reg.icon} ${reg.label}</span><button class="sec-t .add-ex-btn" style="font-size:11px;background:var(--pri);color:#fff;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-weight:600" onclick="openAddExercise('${pk}')">+ Add Exercise</button></div>`;
+    reg.exercises.forEach(ex => {
+      const isSel = !!selEx[ex.id];
+      const cfg = selEx[ex.id] || { reps: ex.defaultReps, sets: ex.defaultSets, hold: ex.defaultHold, frequency: 'twice_daily', notes: '', displayName: '' };
+      const vidUrl = (cfg.videoUrl) || ex._vurl || (ex.video ? 'https://www.youtube.com/watch?v=' + ex.video : '');
+      const hasVid = !!(cfg.videoId || ex.video);
+      const c = document.createElement('div');
+      c.className = 'exc' + (isSel ? ' sel' : '');
+      c.id = 'c-' + ex.id;
+      c.innerHTML = `
+        <div class="ex-top" onclick="toggleSel('${ex.id}')">
+          <div class="ex-chk">${isSel ? '✓' : ''}</div>
+          <div class="ex-inf">
+            <div class="ex-nm">${cfg.displayName || ex.name}</div>
+            <div class="ex-ds">${ex.desc}</div>
+            <div class="ex-tags">${(ex.tags||[]).map(t => '<span class="ex-tag">' + t + '</span>').join('')}</div>
+          </div>
+          <div class="ex-exp" onclick="event.stopPropagation();toggleDet('${ex.id}')">▼</div>
+        </div>
+        <div class="ex-det">
+          <div class="rename-row">
+            <label>Display Name</label>
+            <input type="text" id="dn-${ex.id}" placeholder="${ex.name}" value="${cfg.displayName || ''}" onchange="updCfg('${ex.id}')">
+          </div>
+          <div class="vid-row">
+            <input type="text" id="vu-${ex.id}" placeholder="YouTube URL..." value="${vidUrl}" onchange="updVid('${ex.id}')">
+            <button class="bsm bld" onclick="updVid('${ex.id}')">Load</button>
+            <button class="bsm byt" onclick="searchYT('${ex.name}')">Search</button>
+          </div>
+          <div id="vw-${ex.id}">
+            ${hasVid ? `<a href="${vidUrl}" target="_blank" class="vid-th"><img src="https://img.youtube.com/vi/${cfg.videoId || ex.video}/hqdefault.jpg" alt="Video"><div class="plo"></div><div class="vl">Tap to watch on YouTube</div></a>` : '<div class="vid-ph"><div class="ic">🎬</div>Paste YouTube URL above or use Video Library</div>'}
+          </div>
+          <div class="cfg">
+            <div class="cfg-i"><label>Reps</label><input type="number" id="rp-${ex.id}" value="${cfg.reps}" min="1" max="50" onchange="updCfg('${ex.id}')"></div>
+            <div class="cfg-i"><label>Sets</label><input type="number" id="st-${ex.id}" value="${cfg.sets}" min="1" max="10" onchange="updCfg('${ex.id}')"></div>
+            <div class="cfg-i"><label>Hold (sec)</label><input type="number" id="hl-${ex.id}" value="${cfg.hold}" min="0" max="120" onchange="updCfg('${ex.id}')"></div>
+          </div>
+          <div class="cfg">
+            <div class="cfg-i"><label>Frequency</label>
+              <select id="fq-${ex.id}" onchange="updCfg('${ex.id}')">
+                <option value="once_daily" ${cfg.frequency==='once_daily'?'selected':''}>Once daily</option>
+                <option value="twice_daily" ${cfg.frequency==='twice_daily'?'selected':''}>Twice daily</option>
+                <option value="thrice_daily" ${cfg.frequency==='thrice_daily'?'selected':''}>3 times daily</option>
+                <option value="alternate_days" ${cfg.frequency==='alternate_days'?'selected':''}>Alternate days</option>
+                <option value="weekly_3" ${cfg.frequency==='weekly_3'?'selected':''}>3 times/week</option>
+              </select>
+            </div>
+          </div>
+          <label style="font-size:10px;font-weight:600;color:var(--txt2);text-transform:uppercase">Therapist Notes</label>
+          <textarea class="notes" id="nt-${ex.id}" placeholder="e.g. Start with assisted range..." onchange="updCfg('${ex.id}')">${cfg.notes}</textarea>
+          <div class="ibox"><h4>How to Perform</h4><p>${ex.instructions}</p></div>
+          <div class="sbox"><h4>⚠ Stop Immediately If:</h4><ul>${(ex.stopConditions||[]).map(s => '<li>' + s + '</li>').join('')}</ul></div>
+        </div>`;
+      sec.appendChild(c);
+    });
+    list.appendChild(sec);
+  });
+}
+
+function toggleSel(id) {
+  if (selEx[id]) delete selEx[id];
+  else { const e = findEx(id); selEx[id] = { reps: e.defaultReps, sets: e.defaultSets, hold: e.defaultHold, frequency: 'twice_daily', notes: '', displayName: '', videoId: '', videoUrl: '' }; }
+  renderEx();
+}
+function toggleDet(id) { document.getElementById('c-' + id).classList.toggle('open'); }
+
+function updCfg(id) {
+  if (!selEx[id]) { const e = findEx(id); selEx[id] = { reps: e.defaultReps, sets: e.defaultSets, hold: e.defaultHold, frequency: 'twice_daily', notes: '', displayName: '', videoId: '', videoUrl: '' }; document.getElementById('c-' + id).classList.add('sel'); document.getElementById('c-' + id).querySelector('.ex-chk').textContent = '✓'; }
+  selEx[id].reps = parseInt(document.getElementById('rp-' + id).value) || 10;
+  selEx[id].sets = parseInt(document.getElementById('st-' + id).value) || 3;
+  selEx[id].hold = parseInt(document.getElementById('hl-' + id).value) || 0;
+  selEx[id].frequency = document.getElementById('fq-' + id).value;
+  selEx[id].notes = document.getElementById('nt-' + id).value;
+  selEx[id].displayName = document.getElementById('dn-' + id).value.trim();
+}
+
+function updVid(id) {
+  const raw = document.getElementById('vu-' + id).value.trim();
+  const vid = ytId(raw);
+  const wrap = document.getElementById('vw-' + id);
+  if (vid) {
+    const link = ytLink(vid, raw);
+    wrap.innerHTML = `<a href="${link}" target="_blank" class="vid-th"><img src="https://img.youtube.com/vi/${vid}/hqdefault.jpg" alt="Video"><div class="plo"></div><div class="vl">Tap to watch on YouTube</div></a>`;
+    if (!selEx[id]) { const e = findEx(id); selEx[id] = { reps: e.defaultReps, sets: e.defaultSets, hold: e.defaultHold, frequency: 'twice_daily', notes: '', displayName: '' }; document.getElementById('c-' + id).classList.add('sel'); document.getElementById('c-' + id).querySelector('.ex-chk').textContent = '✓'; }
+    selEx[id].videoId = vid;
+    selEx[id].videoUrl = link;
+  } else if (raw) {
+    wrap.innerHTML = '<div class="vid-ph"><div class="ic">⚠️</div>Invalid YouTube URL</div>';
+  } else {
+    wrap.innerHTML = '<div class="vid-ph"><div class="ic">🎬</div>Paste YouTube URL above</div>';
+  }
+}
+
+function searchYT(name) {
+  const url = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(name + ' exercise physiotherapy');
+  window.open(url, '_blank') || (location.href = url);
+}
+
+// ===== ADD REGION =====
+function openAddRegion() { document.getElementById('newRegName').value = ''; document.getElementById('newRegIcon').value = '🏋️'; openMo('addRegMo'); }
+function addRegion() {
+  const name = document.getElementById('newRegName').value.trim();
+  const icon = document.getElementById('newRegIcon').value.trim() || '🏋️';
+  if (!name) { toast('Please enter a region name'); return; }
+  const key = 'custom_' + name.toLowerCase().replace(/[^a-z0-9]/g, '_');
+  if (DB[key]) { toast('Region already exists'); return; }
+  customRegions[key] = { label: name, icon: icon };
+  saveAll();
+  rebuildDB();
+  renderGrid();
+  closeMo('addRegMo');
+  toast(`Added "${name}" — now add exercises!`);
+  // Auto-open Add Exercise for the new region
+  setTimeout(() => openAddExercise(key), 300);
+}
+
+// ===== ADD EXERCISE =====
+function openAddExercise(regionKey) {
+  document.getElementById('newExRegion').value = regionKey;
+  document.getElementById('newExName').value = '';
+  document.getElementById('newExDesc').value = '';
+  document.getElementById('newExInstr').value = '';
+  document.getElementById('newExTags').value = '';
+  document.getElementById('newExStop').value = 'Sharp pain\nDizziness\nNumbness or tingling';
+  document.getElementById('newExVideo').value = '';
+  document.getElementById('newExReps').value = '10';
+  document.getElementById('newExSets').value = '3';
+  document.getElementById('newExHold').value = '0';
+  openMo('addExMo');
+}
+function addExercise() {
+  const region = document.getElementById('newExRegion').value;
+  const name = document.getElementById('newExName').value.trim();
+  if (!name) { toast('Please enter exercise name'); return; }
+  const id = 'cex_' + (nextCustomId++);
+  const vidUrl = document.getElementById('newExVideo').value.trim();
+  const vid = ytId(vidUrl);
+  const ex = {
+    id: id, region: region, name: name,
+    desc: document.getElementById('newExDesc').value.trim() || '',
+    video: vid || '',
+    _vurl: vid ? ytLink(vid, vidUrl) : '',
+    tags: document.getElementById('newExTags').value.split(',').map(t => t.trim()).filter(Boolean),
+    defaultReps: parseInt(document.getElementById('newExReps').value) || 10,
+    defaultSets: parseInt(document.getElementById('newExSets').value) || 3,
+    defaultHold: parseInt(document.getElementById('newExHold').value) || 0,
+    instructions: document.getElementById('newExInstr').value.trim() || 'Perform as demonstrated in the video.',
+    stopConditions: document.getElementById('newExStop').value.split('\n').map(s => s.trim()).filter(Boolean)
+  };
+  if (ex.stopConditions.length === 0) ex.stopConditions = ['Sharp pain', 'Dizziness', 'Numbness or tingling'];
+  customExercises[id] = ex;
+  if (vid) vlib[id] = { videoId: vid, videoUrl: ex._vurl };
+  saveAll();
+  rebuildDB();
+  renderGrid();
+  if (curStep === 3) renderEx();
+  closeMo('addExMo');
+  toast(`Added "${name}"!`);
+  // Reopen Video Library so user can continue adding or set URLs
+  setTimeout(openVideoLibrary, 300);
+}
+
+function deleteRegion(key) {
+  const reg = customRegions[key];
+  if (!reg) { toast('Cannot delete built-in region'); return; }
+  if (!confirm(`Delete "${reg.label}" and all its custom exercises?`)) return;
+  // Remove custom exercises in this region
+  for (const [id, ex] of Object.entries(customExercises)) {
+    if (ex.region === key) { delete customExercises[id]; delete vlib[id]; delete selEx[id]; }
+  }
+  delete customRegions[key];
+  selParts = selParts.filter(p => p !== key);
+  saveAll(); rebuildDB(); renderGrid();
+  if (curStep === 3) renderEx();
+  toast(`Deleted "${reg.label}"`);
+}
+
+function deleteExercise(id) {
+  const ex = customExercises[id];
+  if (!ex) { toast('Cannot delete built-in exercise'); return; }
+  if (!confirm(`Delete "${ex.name}"?`)) return;
+  delete customExercises[id]; delete vlib[id]; delete selEx[id];
+  saveAll(); rebuildDB();
+  if (curStep === 3) renderEx();
+  toast(`Deleted "${ex.name}"`);
+}
+
+// ===== VIDEO LIBRARY =====
+function openVideoLibrary() {
+  const c = document.getElementById('vlibContent');
+  let h = '';
+  for (const [k, r] of Object.entries(DB)) {
+    const isCustomReg = !!customRegions[k];
+    h += `<div class="vls"><h4 style="display:flex;align-items:center;justify-content:space-between">${r.icon} ${r.label}${isCustomReg ? '<button onclick="deleteRegion(\'' + k + '\')" style="font-size:10px;background:#ffebee;color:#c62828;border:1px solid #ef9a9a;padding:2px 8px;border-radius:4px;cursor:pointer;font-weight:600" title="Delete region">✕</button>' : ''}</h4>`;
+    if (r.exercises.length === 0) {
+      h += `<div style="text-align:center;padding:12px;color:var(--txt2);font-size:12px">No exercises yet</div>`;
+    }
+    r.exercises.forEach(ex => {
+      const s = vlib[ex.id];
+      const url = (s && s.videoUrl) || ex._vurl || (ex.video ? 'https://www.youtube.com/watch?v=' + ex.video : '');
+      const has = !!(s && s.videoId) || !!ex.video;
+      const isCustomEx = !!customExercises[ex.id];
+      h += `<div class="vlr"><label>${ex.name}</label><input type="text" id="vl-${ex.id}" placeholder="YouTube URL..." value="${url}"><span class="vs">${has ? '✅' : '⬜'}</span><button class="vsr" onclick="searchYT('${ex.name.replace(/'/g,"\\'")}')">Search</button>${isCustomEx ? '<button onclick="deleteExercise(\'' + ex.id + '\')" style="font-size:10px;background:#ffebee;color:#c62828;border:1px solid #ef9a9a;padding:2px 6px;border-radius:4px;cursor:pointer;font-weight:600;flex-shrink:0" title="Delete">✕</button>' : ''}</div>`;
+    });
+    h += `<button onclick="closeVlib();setTimeout(()=>openAddExercise('${k}'),200)" style="width:100%;padding:6px;margin-top:4px;border:1.5px dashed var(--pri);background:var(--pri-l);color:var(--pri);border-radius:6px;font-size:11px;font-weight:700;cursor:pointer">+ Add Exercise to ${r.label}</button></div>`;
+  }
+  h += `<button onclick="closeVlib();setTimeout(openAddRegion,200)" style="width:100%;padding:10px;margin-top:10px;border:2px dashed var(--pri);background:var(--pri-l);color:var(--pri);border-radius:10px;font-size:13px;font-weight:700;cursor:pointer">+ Add New Body Region</button>`;
+  c.innerHTML = h;
+  openMo('vlibMo');
+}
+function closeVlib() { closeMo('vlibMo'); }
+function saveVlib() {
+  let n = 0;
+  for (const r of Object.values(DB)) {
+    r.exercises.forEach(ex => {
+      const inp = document.getElementById('vl-' + ex.id);
+      if (!inp) return;
+      const raw = inp.value.trim();
+      const vid = ytId(raw);
+      if (vid) { vlib[ex.id] = { videoId: vid, videoUrl: ytLink(vid, raw) }; ex.video = vid; ex._vurl = vlib[ex.id].videoUrl; n++; }
+      else if (!raw) { delete vlib[ex.id]; ex.video = ''; ex._vurl = ''; }
+    });
+  }
+  saveAll();
+  renderGrid();
+  if (curStep === 3) renderEx();
+  closeVlib();
+  toast(`Saved ${n} video links!`);
+}
+
+// ===== PREVIEW =====
+function renderPreview() {
+  const c = document.getElementById('preview');
+  const pN = document.getElementById('pName').value || 'Patient';
+  const pA = document.getElementById('pAge').value;
+  const pD = document.getElementById('pDiag').value;
+  const pNt = document.getElementById('pNotes').value;
+  const dr = document.getElementById('drName').value;
+  const dt = document.getElementById('rxDate').value;
+  const ids = Object.keys(selEx);
+  if (!ids.length) { c.innerHTML = '<div class="vid-ph"><div class="ic" style="font-size:40px">📋</div>No exercises selected</div>'; return; }
+  let h = `<div class="pcard"><div class="phdr"><h2>Exercise Prescription</h2><p>AVN Arogya Ayurvedic Hospital — Physiotherapy Dept.</p><p style="margin-top:8px"><strong>${pN}</strong>${pA ? ' | ' + pA : ''}${pD ? '<br>' + pD : ''}</p><p style="font-size:11px;margin-top:3px">By: ${dr} | ${dt}</p></div>${pNt ? '<div class="ibox" style="margin-bottom:14px"><h4>Special Instructions</h4><p>' + pNt + '</p></div>' : ''}`;
+  ids.forEach((id, i) => {
+    const ex = findEx(id); const cfg = selEx[id]; const reg = findRegion(id);
+    const vid = cfg.videoId || ex.video; const has = !!vid;
+    const dname = cfg.displayName || ex.name;
+    h += `<div class="pex"><h3>${i+1}. ${dname} <span style="font-size:11px;color:var(--txt2)">(${reg.label})</span></h3><div class="meta"><strong>${cfg.reps} reps</strong> x <strong>${cfg.sets} sets</strong>${cfg.hold > 0 ? ' | Hold: <strong>' + cfg.hold + 's</strong>' : ''} | <strong>${freqLabel(cfg.frequency)}</strong></div><p style="font-size:12px;color:var(--txt2);margin-bottom:5px">${ex.instructions}</p>${cfg.notes ? '<p style="font-size:12px;color:#1565c0;margin-bottom:5px"><strong>Note:</strong> ' + cfg.notes + '</p>' : ''}${has ? '<a href="' + (cfg.videoUrl || ex._vurl || 'https://www.youtube.com/watch?v=' + vid) + '" target="_blank" style="display:inline-flex;align-items:center;gap:5px;background:#f00;color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;margin-bottom:4px">▶ Watch Video</a>' : ''}<div class="pstop"><strong>⚠ Stop if:</strong> ${(ex.stopConditions||[]).join(' • ')}</div></div>`;
+  });
+  h += `</div><div class="gprec"><h3>⚠ General Precautions</h3><ul><li>Perform within pain-free range only</li><li>Do not hold your breath</li><li>Stop if sharp pain, dizziness, or numbness</li><li>Apply ice 15 min if soreness develops</li><li>Consult therapist before increasing intensity</li><li>Warm up with 5 min gentle walking</li></ul></div><div class="btn-grp"><button class="btn btn-w btn-blk" onclick="openMo('shareMo')">📤 Share Exercise Plan</button></div>`;
+  c.innerHTML = h;
+}
+
+// ===== NAVIGATION =====
+function goTo(s) { if (s <= curStep + 1) setStep(s); }
+function setStep(s) {
+  document.querySelectorAll('.scr').forEach(x => x.classList.remove('active'));
+  document.getElementById('s' + s).classList.add('active');
+  document.querySelectorAll('.step').forEach((x, i) => { x.classList.remove('active', 'done'); if (i + 1 < s) x.classList.add('done'); if (i + 1 === s) x.classList.add('active'); });
+  curStep = s;
+  document.getElementById('prevBtn').style.display = s > 1 ? '' : 'none';
+  document.getElementById('nextBtn').textContent = s === 4 ? '📤 Share' : 'Next →';
+  if (s === 3) renderEx();
+  if (s === 4) renderPreview();
+}
+function next() {
+  if (curStep === 1) { if (!document.getElementById('pName').value.trim()) { toast('Enter patient name'); return; } setStep(2); }
+  else if (curStep === 2) { if (!selParts.length) { toast('Select at least one region'); return; } setStep(3); }
+  else if (curStep === 3) { if (!Object.keys(selEx).length) { toast('Select at least one exercise'); return; } setStep(4); }
+  else if (curStep === 4) openMo('shareMo');
+}
+function prev() { if (curStep > 1) setStep(curStep - 1); }
+
+// ===== SHARING =====
+function buildText() {
+  const pN = document.getElementById('pName').value || 'Patient';
+  const pD = document.getElementById('pDiag').value;
+  const dt = document.getElementById('rxDate').value;
+  const dr = document.getElementById('drName').value;
+  let t = `*Exercise Prescription — AVN Arogya Ayurvedic Hospital*\n*Patient:* ${pN}\n`;
+  if (pD) t += `*Condition:* ${pD}\n`;
+  t += `*Date:* ${dt}\n\n`;
+  Object.keys(selEx).forEach((id, i) => {
+    const ex = findEx(id); const cfg = selEx[id]; const reg = findRegion(id);
+    const vid = cfg.videoId || ex.video; const dname = cfg.displayName || ex.name;
+    t += `*${i+1}. ${dname}* (${reg.label})\n   ${cfg.reps} reps x ${cfg.sets} sets`;
+    if (cfg.hold > 0) t += ` | Hold: ${cfg.hold}s`;
+    t += ` | ${freqLabel(cfg.frequency)}\n`;
+    if (vid) t += `   Video: ${cfg.videoUrl || ex._vurl || 'https://www.youtube.com/watch?v=' + vid}\n`;
+    if (cfg.notes) t += `   Note: ${cfg.notes}\n`;
+    t += `   Stop if: ${(ex.stopConditions||['Sharp pain'])[0]}\n\n`;
+  });
+  t += `_Prescribed by: ${dr}_\n_Perform within pain-free range. Stop if sharp pain/dizziness/numbness._`;
+  return t;
+}
+
+function shareWA() {
+  const url = 'https://wa.me/?text=' + encodeURIComponent(buildText());
+  try { const w = window.open(url, '_blank'); if (!w || w.closed) location.href = url; } catch(e) { location.href = url; }
+  closeMo('shareMo'); toast('Opening WhatsApp...');
+}
+
+function fbCopy(text) {
+  const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px'; document.body.appendChild(ta); ta.focus(); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch(e) {} document.body.removeChild(ta); return ok;
+}
+function copyText() {
+  const t = buildText().replace(/\*/g, '');
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(t).then(() => { toast('Copied!'); closeMo('shareMo'); }).catch(() => { if (fbCopy(t)) { toast('Copied!'); } else { toast('Could not copy — try Download instead'); } closeMo('shareMo'); });
+  } else { if (fbCopy(t)) toast('Copied!'); else toast('Could not copy'); closeMo('shareMo'); }
+}
+
+function genHTML() {
+  const pN = document.getElementById('pName').value || 'Patient';
+  const pA = document.getElementById('pAge').value;
+  const pD = document.getElementById('pDiag').value;
+  const pNt = document.getElementById('pNotes').value;
+  const dr = document.getElementById('drName').value;
+  const dt = document.getElementById('rxDate').value;
+  let exH = '';
+  Object.keys(selEx).forEach((id, i) => {
+    const ex = findEx(id); const cfg = selEx[id]; const reg = findRegion(id);
+    const vid = cfg.videoId || ex.video; const has = !!vid;
+    const dname = cfg.displayName || ex.name;
+    const vurl = cfg.videoUrl || ex._vurl || (vid ? 'https://www.youtube.com/watch?v=' + vid : '');
+    exH += `<div style="background:#fff;border-radius:12px;margin:12px 16px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.06)"><h3 style="color:#1a6847;font-size:16px;margin:0 0 8px">${i+1}. ${dname} <span style="font-size:12px;color:#888">(${reg.label})</span></h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px"><div style="background:#e8f5e9;padding:8px 12px;border-radius:8px;text-align:center"><div style="font-size:11px;color:#888;text-transform:uppercase">Reps</div><div style="font-size:18px;font-weight:700;color:#1a6847">${cfg.reps}</div></div><div style="background:#e8f5e9;padding:8px 12px;border-radius:8px;text-align:center"><div style="font-size:11px;color:#888;text-transform:uppercase">Sets</div><div style="font-size:18px;font-weight:700;color:#1a6847">${cfg.sets}</div></div>${cfg.hold > 0 ? '<div style="background:#e8f5e9;padding:8px 12px;border-radius:8px;text-align:center"><div style="font-size:11px;color:#888;text-transform:uppercase">Hold</div><div style="font-size:18px;font-weight:700;color:#1a6847">' + cfg.hold + 's</div></div>' : ''}<div style="background:#e8f5e9;padding:8px 12px;border-radius:8px;text-align:center"><div style="font-size:11px;color:#888;text-transform:uppercase">Frequency</div><div style="font-size:14px;font-weight:700;color:#1a6847">${freqLabel(cfg.frequency)}</div></div></div><p style="font-size:13px;color:#555;margin-bottom:8px">${ex.instructions}</p>${cfg.notes ? '<p style="font-size:13px;color:#1565c0;margin-bottom:8px"><strong>Note:</strong> ' + cfg.notes + '</p>' : ''}${has ? '<a href="' + vurl + '" target="_blank" style="display:block;position:relative;border-radius:10px;overflow:hidden;margin-bottom:8px;text-decoration:none;background:#000"><img src="https://img.youtube.com/vi/' + vid + '/hqdefault.jpg" style="width:100%;display:block;opacity:.85" alt="Video"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;background:rgba(255,0,0,.85);border-radius:50%;display:flex;align-items:center;justify-content:center"><div style="border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff;margin-left:3px"></div></div><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;padding:10px;font-size:13px;font-weight:600">Tap to watch on YouTube</div></a>' : ''}<div style="background:#fff3e0;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13px"><strong style="color:#c62828">⚠ Stop if:</strong> ${(ex.stopConditions||[]).join(' • ')}</div></div>`;
+  });
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Exercise Plan — ${pN}</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f5f7f5;color:#212121}</style></head><body><div style="background:linear-gradient(135deg,#1a6847,#0d4a2f);color:#fff;padding:24px;text-align:center;border-radius:0 0 20px 20px"><h1 style="font-size:22px;margin-bottom:4px">Your Exercise Plan</h1><p style="opacity:.85;font-size:14px">AVN Arogya Ayurvedic Hospital — Physiotherapy</p><p style="margin-top:12px;font-size:16px;font-weight:600">${pN}${pA ? ' | ' + pA : ''}</p>${pD ? '<p style="font-size:13px;opacity:.85;margin-top:4px">' + pD + '</p>' : ''}<p style="font-size:12px;opacity:.7;margin-top:8px">By: ${dr} | ${dt}</p></div>${pNt ? '<div style="background:#e3f2fd;border:1px solid #90caf9;border-radius:12px;padding:14px;margin:12px 16px"><strong style="color:#1565c0">Instructions:</strong> <span style="color:#0d47a1;font-size:13px">' + pNt + '</span></div>' : ''}${exH}<div style="background:#ffebee;border-radius:12px;padding:16px;margin:12px 16px"><h3 style="color:#c62828;font-size:15px;margin-bottom:8px">⚠ General Precautions</h3><ul style="padding-left:18px;font-size:13px"><li>Perform within pain-free range only</li><li>Do not hold your breath</li><li>Stop if sharp pain, dizziness, or numbness</li><li>Apply ice 15 min if soreness develops</li><li>Consult therapist before increasing intensity</li><li>Warm up with 5 min gentle walking</li></ul></div><div style="text-align:center;padding:20px;font-size:12px;color:#888"><p>AVN Arogya Ayurvedic Hospital — NABH Accredited</p></div></body></html>`;
+}
+
+function dlHTML() {
+  const b = new Blob([genHTML()], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = `Exercise-Plan-${(document.getElementById('pName').value || 'Patient').replace(/\s+/g, '-')}.html`;
+  a.click(); URL.revokeObjectURL(a.href);
+  closeMo('shareMo'); toast('Downloaded!');
+}
+
+function printPlan() {
+  const w = window.open('', '_blank'); w.document.write(genHTML()); w.document.close();
+  setTimeout(() => w.print(), 500); closeMo('shareMo');
+}
+</script>
+</body>
+</html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
