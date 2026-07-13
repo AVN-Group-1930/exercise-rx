@@ -380,7 +380,7 @@ const defaultDB = {
     {id:"pr4",name:"Ujjayi (Ocean Breath)",desc:"Warming breath — builds focus, used during yoga practice",video:"GryOvhcnRcw",tags:["Pranayama","Warming","Focus"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Sit tall. Slightly constrict the back of your throat. Inhale slowly through nose — you should hear a gentle ocean/wave sound. Exhale through nose with same constriction. Keep breath smooth and even.",stopConditions:["Throat pain or irritation","Dizziness","Headache","Feeling of suffocation"]},
     {id:"pr5",name:"Sheetali (Cooling Breath)",desc:"Cools the body — relieves heat, thirst, and pitta imbalance",video:"fpXGc7XtBEw",tags:["Pranayama","Cooling","Pitta"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Sit comfortably. Roll tongue into a tube (or use Sheetkari if unable — teeth together, inhale through gap). Inhale through rolled tongue. Close mouth, exhale slowly through nose.",stopConditions:["Excessive cold sensation","Throat irritation","Low blood pressure symptoms","Asthma aggravation (avoid in cold weather)"]}
   ]},
-  relaxation:{label:"Relaxation & Meditation",icon:"🧘‍♀️",exercises:[
+  relaxation:{label:"Relaxation & Meditation",icon:"☮️",exercises:[
     {id:"rx1",name:"Progressive Muscle Relaxation",desc:"Systematic tension-release — proven technique for stress and pain",video:"5q3K-6HvQIk",tags:["Relaxation","Stress Relief","Pain Management"],defaultReps:1,defaultSets:1,defaultHold:0,instructions:"Lie down or sit comfortably. Starting from feet, tense each muscle group for 5-7 seconds, then release completely for 15-20 seconds. Progress upward: feet → calves → thighs → abdomen → hands → arms → shoulders → face. Notice the contrast between tension and relaxation.",stopConditions:["Muscle cramping","Increased pain in injured area (skip that area)","Anxiety increase","Dizziness"]},
     {id:"rx2",name:"Body Scan Meditation",desc:"Mindful awareness of body sensations — reduces chronic pain",video:"6iDKF-TrAfE",tags:["Meditation","Pain Management","Mindfulness"],defaultReps:1,defaultSets:1,defaultHold:0,instructions:"Lie on back, eyes closed. Bring attention slowly from toes to head, noticing sensations in each area without judgment. Spend 30 seconds on each body part. If mind wanders, gently return focus. Total duration: 10-15 minutes.",stopConditions:["Falling asleep (sit upright if drowsy)","Increased anxiety or emotional distress","Physical discomfort from lying position"]},
     {id:"rx3",name:"Shavasana (Corpse Pose)",desc:"Deep relaxation — activates parasympathetic nervous system",video:"Mc-38vuwE1Y",tags:["Yoga","Deep Relaxation","Recovery"],defaultReps:1,defaultSets:1,defaultHold:0,instructions:"Lie on back, legs slightly apart, arms away from body with palms up. Close eyes. Relax every part of the body consciously. Breathe naturally. Let go of all effort. Remain for 5-15 minutes. Roll to right side before slowly sitting up.",stopConditions:["Back pain (place bolster under knees)","Neck discomfort (use thin pillow)","Falling asleep is acceptable during recovery"]},
@@ -518,7 +518,7 @@ function renderEx() {
           <div class="vid-row">
             <input type="text" id="vu-${ex.id}" placeholder="YouTube URL..." value="${vidUrl}" onchange="updVid('${ex.id}')">
             <button class="bsm bld" onclick="updVid('${ex.id}')">Load</button>
-            <button class="bsm byt" onclick="searchYT('${ex.name}')">Search</button>
+            <button class="bsm byt" data-name="${ex.name.replace(/"/g,'&quot;')}" onclick="searchYT(this.dataset.name)">Search</button>
           </div>
           <div id="vw-${ex.id}">
             ${hasVid ? `<a href="${vidUrl}" target="_blank" class="vid-th"><img src="https://img.youtube.com/vi/${cfg.videoId || ex.video}/hqdefault.jpg" alt="Video"><div class="plo"></div><div class="vl">Tap to watch on YouTube</div></a>` : '<div class="vid-ph"><div class="ic">🎬</div>Paste YouTube URL above or use Video Library</div>'}
@@ -624,4 +624,221 @@ function openAddExercise(regionKey) {
 function addExercise() {
   const region = document.getElementById('newExRegion').value;
   const name = document.getElementById('newExName').value.trim();
-  if (!name) { 
+  if (!name) { toast('Please enter exercise name'); return; }
+  const id = 'cex_' + (nextCustomId++);
+  const vidUrl = document.getElementById('newExVideo').value.trim();
+  const vid = ytId(vidUrl);
+  const ex = {
+    id: id, region: region, name: name,
+    desc: document.getElementById('newExDesc').value.trim() || '',
+    video: vid || '',
+    _vurl: vid ? ytLink(vid, vidUrl) : '',
+    tags: document.getElementById('newExTags').value.split(',').map(t => t.trim()).filter(Boolean),
+    defaultReps: parseInt(document.getElementById('newExReps').value) || 10,
+    defaultSets: parseInt(document.getElementById('newExSets').value) || 3,
+    defaultHold: parseInt(document.getElementById('newExHold').value) || 0,
+    instructions: document.getElementById('newExInstr').value.trim() || 'Perform as demonstrated in the video.',
+    stopConditions: document.getElementById('newExStop').value.split('\n').map(s => s.trim()).filter(Boolean)
+  };
+  if (ex.stopConditions.length === 0) ex.stopConditions = ['Sharp pain', 'Dizziness', 'Numbness or tingling'];
+  customExercises[id] = ex;
+  if (vid) vlib[id] = { videoId: vid, videoUrl: ex._vurl };
+  saveAll();
+  rebuildDB();
+  renderGrid();
+  if (curStep === 3) renderEx();
+  closeMo('addExMo');
+  toast('Added "' + name + '"!');
+  setTimeout(openVideoLibrary, 300);
+}
+
+function deleteRegion(key) {
+  const reg = customRegions[key];
+  if (!reg) { toast('Cannot delete built-in region'); return; }
+  if (!confirm('Delete "' + reg.label + '" and all its custom exercises?')) return;
+  for (const [id, ex] of Object.entries(customExercises)) {
+    if (ex.region === key) { delete customExercises[id]; delete vlib[id]; delete selEx[id]; }
+  }
+  delete customRegions[key];
+  selParts = selParts.filter(p => p !== key);
+  saveAll(); rebuildDB(); renderGrid();
+  if (curStep === 3) renderEx();
+  toast('Deleted "' + reg.label + '"');
+}
+
+function deleteExercise(id) {
+  const ex = customExercises[id];
+  if (!ex) { toast('Cannot delete built-in exercise'); return; }
+  if (!confirm('Delete "' + ex.name + '"?')) return;
+  delete customExercises[id]; delete vlib[id]; delete selEx[id];
+  saveAll(); rebuildDB();
+  if (curStep === 3) renderEx();
+  toast('Deleted "' + ex.name + '"');
+}
+
+// ===== VIDEO LIBRARY =====
+function openVideoLibrary() {
+  const c = document.getElementById('vlibContent');
+  let h = '';
+  for (const [k, r] of Object.entries(DB)) {
+    const isCustomReg = !!customRegions[k];
+    const safeLabel = r.label.replace(/&/g,'&amp;');
+    h += '<div class="vls"><h4 style="display:flex;align-items:center;justify-content:space-between">' + r.icon + ' ' + safeLabel;
+    if (isCustomReg) h += '<button onclick="deleteRegion(\'' + k + '\')" style="font-size:10px;background:#ffebee;color:#c62828;border:1px solid #ef9a9a;padding:2px 8px;border-radius:4px;cursor:pointer;font-weight:600" title="Delete region">✕</button>';
+    h += '</h4>';
+    if (r.exercises.length === 0) {
+      h += '<div style="text-align:center;padding:12px;color:var(--txt2);font-size:12px">No exercises yet</div>';
+    }
+    r.exercises.forEach(function(ex) {
+      var s = vlib[ex.id];
+      var url = (s && s.videoUrl) || ex._vurl || (ex.video ? 'https://www.youtube.com/watch?v=' + ex.video : '');
+      var has = !!(s && s.videoId) || !!ex.video;
+      var isCustomEx = !!customExercises[ex.id];
+      var safeName = ex.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;');
+      h += '<div class="vlr"><label>' + ex.name + '</label><input type="text" id="vl-' + ex.id + '" placeholder="YouTube URL..." value="' + url + '"><span class="vs">' + (has ? '✅' : '⬜') + '</span><button class="vsr" data-name="' + safeName + '" onclick="searchYT(this.dataset.name)">Search</button>';
+      if (isCustomEx) h += '<button onclick="deleteExercise(\'' + ex.id + '\')" style="font-size:10px;background:#ffebee;color:#c62828;border:1px solid #ef9a9a;padding:2px 6px;border-radius:4px;cursor:pointer;font-weight:600;flex-shrink:0" title="Delete">✕</button>';
+      h += '</div>';
+    });
+    h += '<button onclick="closeVlib();setTimeout(function(){openAddExercise(\'' + k + '\')},200)" style="width:100%;padding:6px;margin-top:4px;border:1.5px dashed var(--pri);background:var(--pri-l);color:var(--pri);border-radius:6px;font-size:11px;font-weight:700;cursor:pointer">+ Add Exercise to ' + safeLabel + '</button></div>';
+  }
+  h += '<button onclick="closeVlib();setTimeout(openAddRegion,200)" style="width:100%;padding:10px;margin-top:10px;border:2px dashed var(--pri);background:var(--pri-l);color:var(--pri);border-radius:10px;font-size:13px;font-weight:700;cursor:pointer">+ Add New Body Region</button>';
+  c.innerHTML = h;
+  openMo('vlibMo');
+}
+function closeVlib() { closeMo('vlibMo'); }
+function saveVlib() {
+  var n = 0;
+  for (const r of Object.values(DB)) {
+    r.exercises.forEach(function(ex) {
+      var inp = document.getElementById('vl-' + ex.id);
+      if (!inp) return;
+      var raw = inp.value.trim();
+      var vid = ytId(raw);
+      if (vid) { vlib[ex.id] = { videoId: vid, videoUrl: ytLink(vid, raw) }; ex.video = vid; ex._vurl = vlib[ex.id].videoUrl; n++; }
+      else if (!raw) { delete vlib[ex.id]; ex.video = ''; ex._vurl = ''; }
+    });
+  }
+  saveAll();
+  renderGrid();
+  if (curStep === 3) renderEx();
+  closeVlib();
+  toast('Saved ' + n + ' video links!');
+}
+
+// ===== PREVIEW =====
+function renderPreview() {
+  const c = document.getElementById('preview');
+  const pN = document.getElementById('pName').value || 'Patient';
+  const pA = document.getElementById('pAge').value;
+  const pD = document.getElementById('pDiag').value;
+  const pNt = document.getElementById('pNotes').value;
+  const dr = document.getElementById('drName').value;
+  const dt = document.getElementById('rxDate').value;
+  const ids = Object.keys(selEx);
+  if (!ids.length) { c.innerHTML = '<div class="vid-ph"><div class="ic" style="font-size:40px">📋</div>No exercises selected</div>'; return; }
+  let h = '<div class="pcard"><div class="phdr"><h2>Exercise Prescription</h2><p>AVN Arogya Ayurvedic Hospital — Physiotherapy Dept.</p><p style="margin-top:8px"><strong>' + pN + '</strong>' + (pA ? ' | ' + pA : '') + (pD ? '<br>' + pD : '') + '</p><p style="font-size:11px;margin-top:3px">By: ' + dr + ' | ' + dt + '</p></div>' + (pNt ? '<div class="ibox" style="margin-bottom:14px"><h4>Special Instructions</h4><p>' + pNt + '</p></div>' : '');
+  ids.forEach(function(id, i) {
+    var ex = findEx(id); var cfg = selEx[id]; var reg = findRegion(id);
+    var vid = cfg.videoId || ex.video; var has = !!vid;
+    var dname = cfg.displayName || ex.name;
+    var vurl = cfg.videoUrl || ex._vurl || (vid ? 'https://www.youtube.com/watch?v=' + vid : '');
+    h += '<div class="pex"><h3>' + (i+1) + '. ' + dname + ' <span style="font-size:11px;color:var(--txt2)">(' + reg.label + ')</span></h3><div class="meta"><strong>' + cfg.reps + ' reps</strong> x <strong>' + cfg.sets + ' sets</strong>' + (cfg.hold > 0 ? ' | Hold: <strong>' + cfg.hold + 's</strong>' : '') + ' | <strong>' + freqLabel(cfg.frequency) + '</strong></div><p style="font-size:12px;color:var(--txt2);margin-bottom:5px">' + ex.instructions + '</p>' + (cfg.notes ? '<p style="font-size:12px;color:#1565c0;margin-bottom:5px"><strong>Note:</strong> ' + cfg.notes + '</p>' : '') + (has ? '<a href="' + vurl + '" target="_blank" style="display:inline-flex;align-items:center;gap:5px;background:#f00;color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;margin-bottom:4px">▶ Watch Video</a>' : '') + '<div class="pstop"><strong>⚠ Stop if:</strong> ' + (ex.stopConditions||[]).join(' • ') + '</div></div>';
+  });
+  h += '</div><div class="gprec"><h3>⚠ General Precautions</h3><ul><li>Perform within pain-free range only</li><li>Do not hold your breath</li><li>Stop if sharp pain, dizziness, or numbness</li><li>Apply ice 15 min if soreness develops</li><li>Consult therapist before increasing intensity</li><li>Warm up with 5 min gentle walking</li></ul></div><div class="btn-grp"><button class="btn btn-w btn-blk" onclick="openMo(\'shareMo\')">📤 Share Exercise Plan</button></div>';
+  c.innerHTML = h;
+}
+
+// ===== NAVIGATION =====
+function goTo(s) { if (s <= curStep + 1) setStep(s); }
+function setStep(s) {
+  document.querySelectorAll('.scr').forEach(function(x) { x.classList.remove('active'); });
+  document.getElementById('s' + s).classList.add('active');
+  document.querySelectorAll('.step').forEach(function(x, i) { x.classList.remove('active', 'done'); if (i + 1 < s) x.classList.add('done'); if (i + 1 === s) x.classList.add('active'); });
+  curStep = s;
+  document.getElementById('prevBtn').style.display = s > 1 ? '' : 'none';
+  document.getElementById('nextBtn').textContent = s === 4 ? '📤 Share' : 'Next →';
+  if (s === 3) renderEx();
+  if (s === 4) renderPreview();
+}
+function next() {
+  if (curStep === 1) { if (!document.getElementById('pName').value.trim()) { toast('Enter patient name'); return; } setStep(2); }
+  else if (curStep === 2) { if (!selParts.length) { toast('Select at least one region'); return; } setStep(3); }
+  else if (curStep === 3) { if (!Object.keys(selEx).length) { toast('Select at least one exercise'); return; } setStep(4); }
+  else if (curStep === 4) openMo('shareMo');
+}
+function prev() { if (curStep > 1) setStep(curStep - 1); }
+
+// ===== SHARING =====
+function buildText() {
+  const pN = document.getElementById('pName').value || 'Patient';
+  const pD = document.getElementById('pDiag').value;
+  const dt = document.getElementById('rxDate').value;
+  const dr = document.getElementById('drName').value;
+  let t = '*Exercise Prescription — AVN Arogya Ayurvedic Hospital*\n*Patient:* ' + pN + '\n';
+  if (pD) t += '*Condition:* ' + pD + '\n';
+  t += '*Date:* ' + dt + '\n\n';
+  Object.keys(selEx).forEach(function(id, i) {
+    var ex = findEx(id); var cfg = selEx[id]; var reg = findRegion(id);
+    var vid = cfg.videoId || ex.video; var dname = cfg.displayName || ex.name;
+    t += '*' + (i+1) + '. ' + dname + '* (' + reg.label + ')\n   ' + cfg.reps + ' reps x ' + cfg.sets + ' sets';
+    if (cfg.hold > 0) t += ' | Hold: ' + cfg.hold + 's';
+    t += ' | ' + freqLabel(cfg.frequency) + '\n';
+    if (vid) t += '   Video: ' + (cfg.videoUrl || ex._vurl || 'https://www.youtube.com/watch?v=' + vid) + '\n';
+    if (cfg.notes) t += '   Note: ' + cfg.notes + '\n';
+    t += '   Stop if: ' + (ex.stopConditions||['Sharp pain'])[0] + '\n\n';
+  });
+  t += '_Prescribed by: ' + dr + '_\n_Perform within pain-free range. Stop if sharp pain/dizziness/numbness._';
+  return t;
+}
+
+function shareWA() {
+  var url = 'https://wa.me/?text=' + encodeURIComponent(buildText());
+  try { var w = window.open(url, '_blank'); if (!w || w.closed) location.href = url; } catch(e) { location.href = url; }
+  closeMo('shareMo'); toast('Opening WhatsApp...');
+}
+
+function fbCopy(text) {
+  var ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px'; document.body.appendChild(ta); ta.focus(); ta.select();
+  var ok = false; try { ok = document.execCommand('copy'); } catch(e) {} document.body.removeChild(ta); return ok;
+}
+function copyText() {
+  var t = buildText().replace(/\*/g, '');
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(t).then(function() { toast('Copied!'); closeMo('shareMo'); }).catch(function() { if (fbCopy(t)) { toast('Copied!'); } else { toast('Could not copy — try Download instead'); } closeMo('shareMo'); });
+  } else { if (fbCopy(t)) toast('Copied!'); else toast('Could not copy'); closeMo('shareMo'); }
+}
+
+function genHTML() {
+  const pN = document.getElementById('pName').value || 'Patient';
+  const pA = document.getElementById('pAge').value;
+  const pD = document.getElementById('pDiag').value;
+  const pNt = document.getElementById('pNotes').value;
+  const dr = document.getElementById('drName').value;
+  const dt = document.getElementById('rxDate').value;
+  let exH = '';
+  Object.keys(selEx).forEach(function(id, i) {
+    var ex = findEx(id); var cfg = selEx[id]; var reg = findRegion(id);
+    var vid = cfg.videoId || ex.video; var has = !!vid;
+    var dname = cfg.displayName || ex.name;
+    var vurl = cfg.videoUrl || ex._vurl || (vid ? 'https://www.youtube.com/watch?v=' + vid : '');
+    exH += '<div style="background:#fff;border-radius:12px;margin:12px 16px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.06)"><h3 style="color:#184825;font-size:16px;margin:0 0 8px">' + (i+1) + '. ' + dname + ' <span style="font-size:12px;color:#888">(' + reg.label + ')</span></h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px"><div style="background:#e8f3eb;padding:8px 12px;border-radius:8px;text-align:center"><div style="font-size:11px;color:#888;text-transform:uppercase">Reps</div><div style="font-size:18px;font-weight:700;color:#184825">' + cfg.reps + '</div></div><div style="background:#e8f3eb;padding:8px 12px;border-radius:8px;text-align:center"><div style="font-size:11px;color:#888;text-transform:uppercase">Sets</div><div style="font-size:18px;font-weight:700;color:#184825">' + cfg.sets + '</div></div>' + (cfg.hold > 0 ? '<div style="background:#e8f3eb;padding:8px 12px;border-radius:8px;text-align:center"><div style="font-size:11px;color:#888;text-transform:uppercase">Hold</div><div style="font-size:18px;font-weight:700;color:#184825">' + cfg.hold + 's</div></div>' : '') + '<div style="background:#e8f3eb;padding:8px 12px;border-radius:8px;text-align:center"><div style="font-size:11px;color:#888;text-transform:uppercase">Frequency</div><div style="font-size:14px;font-weight:700;color:#184825">' + freqLabel(cfg.frequency) + '</div></div></div><p style="font-size:13px;color:#555;margin-bottom:8px">' + ex.instructions + '</p>' + (cfg.notes ? '<p style="font-size:13px;color:#1565c0;margin-bottom:8px"><strong>Note:</strong> ' + cfg.notes + '</p>' : '') + (has ? '<a href="' + vurl + '" target="_blank" style="display:block;position:relative;border-radius:10px;overflow:hidden;margin-bottom:8px;text-decoration:none;background:#000"><img src="https://img.youtube.com/vi/' + vid + '/hqdefault.jpg" style="width:100%;display:block;opacity:.85" alt="Video"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;background:rgba(255,0,0,.85);border-radius:50%;display:flex;align-items:center;justify-content:center"><div style="border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff;margin-left:3px"></div></div><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;padding:10px;font-size:13px;font-weight:600">Tap to watch on YouTube</div></a>' : '') + '<div style="background:#fff3e0;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13px"><strong style="color:#c62828">⚠ Stop if:</strong> ' + (ex.stopConditions||[]).join(' • ') + '</div></div>';
+  });
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Exercise Plan — ' + pN + '</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Segoe UI,system-ui,-apple-system,sans-serif;background:#f5f7f5;color:#212121}</style></head><body><div style="background:linear-gradient(135deg,#184825,#0f2e18);color:#fff;padding:24px;text-align:center;border-radius:0 0 20px 20px"><h1 style="font-size:22px;margin-bottom:4px">Your Exercise Plan</h1><p style="opacity:.85;font-size:14px">AVN Arogya Ayurvedic Hospital — Physiotherapy</p><p style="margin-top:12px;font-size:16px;font-weight:600">' + pN + (pA ? ' | ' + pA : '') + '</p>' + (pD ? '<p style="font-size:13px;opacity:.85;margin-top:4px">' + pD + '</p>' : '') + '<p style="font-size:12px;opacity:.7;margin-top:8px">By: ' + dr + ' | ' + dt + '</p></div>' + (pNt ? '<div style="background:#e3f2fd;border:1px solid #90caf9;border-radius:12px;padding:14px;margin:12px 16px"><strong style="color:#1565c0">Instructions:</strong> <span style="color:#0d47a1;font-size:13px">' + pNt + '</span></div>' : '') + exH + '<div style="background:#ffebee;border-radius:12px;padding:16px;margin:12px 16px"><h3 style="color:#c62828;font-size:15px;margin-bottom:8px">⚠ General Precautions</h3><ul style="padding-left:18px;font-size:13px"><li>Perform within pain-free range only</li><li>Do not hold your breath</li><li>Stop if sharp pain, dizziness, or numbness</li><li>Apply ice 15 min if soreness develops</li><li>Consult therapist before increasing intensity</li><li>Warm up with 5 min gentle walking</li></ul></div><div style="text-align:center;padding:20px;font-size:12px;color:#888"><p>AVN Arogya Ayurvedic Hospital — NABH Accredited</p></div></body></html>';
+}
+
+function dlHTML() {
+  var b = new Blob([genHTML()], { type: 'text/html' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = 'Exercise-Plan-' + (document.getElementById('pName').value || 'Patient').replace(/\s+/g, '-') + '.html';
+  a.click(); URL.revokeObjectURL(a.href);
+  closeMo('shareMo'); toast('Downloaded!');
+}
+
+function printPlan() {
+  var w = window.open('', '_blank'); w.document.write(genHTML()); w.document.close();
+  setTimeout(function() { w.print(); }, 500); closeMo('shareMo');
+}
+</script>
+</body>
+</html>
