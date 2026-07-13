@@ -283,60 +283,108 @@ body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--
 // ===== DEFAULT EXERCISE DATABASE =====
 const defaultDB = {
   neck:{label:"Neck",icon:"🦒",exercises:[
-    {id:"neck1",name:"Chin Tucks",desc:"Strengthens deep neck flexors, corrects forward head posture",video:"",tags:["Posture","Strengthening"],defaultReps:10,defaultSets:3,defaultHold:5,instructions:"Sit or stand tall. Gently draw your chin straight back, creating a double chin. Hold for the prescribed duration. Return to neutral. Keep your eyes level.",stopConditions:["Sharp or shooting pain down the arm","Dizziness or lightheadedness","Numbness or tingling in fingers","Worsening headache"]},
-    {id:"neck2",name:"Neck Isometric Exercises",desc:"Strengthens neck muscles without movement — safe for acute pain",video:"",tags:["Strengthening","Isometric"],defaultReps:5,defaultSets:3,defaultHold:10,instructions:"Place your palm on your forehead and press gently while resisting with your neck muscles. Repeat for each direction: forward, backward, and both sides. No actual head movement should occur.",stopConditions:["Sharp pain in neck or shoulder","Radiating pain to arms","Dizziness","Increased headache"]},
-    {id:"neck3",name:"Upper Trapezius Stretch",desc:"Relieves neck and shoulder tension, reduces muscle spasm",video:"",tags:["Stretching","Pain Relief"],defaultReps:3,defaultSets:2,defaultHold:30,instructions:"Sit tall. Tilt your head to one side, bringing the ear toward the shoulder. Gently apply pressure with your hand. Repeat on both sides.",stopConditions:["Sharp pain","Radiating pain","Dizziness or nausea","Numbness in arm or hand"]},
-    {id:"neck4",name:"Neck Range of Motion",desc:"Gentle movements to maintain or restore neck mobility",video:"",tags:["Mobility","Warm-up"],defaultReps:10,defaultSets:2,defaultHold:0,instructions:"Slowly turn head left and right, then tilt ear to each shoulder, then look up and down. Move only within a pain-free range.",stopConditions:["Dizziness or vertigo","Sharp pain","Crunching/grinding with pain","Visual disturbances"]},
-    {id:"neck5",name:"Levator Scapulae Stretch",desc:"Targets muscle connecting neck to shoulder blade — key for desk workers",video:"",tags:["Stretching","Desk Relief"],defaultReps:3,defaultSets:2,defaultHold:30,instructions:"Turn head 45° to one side. Look down toward your armpit. Gently pull head forward with your hand. Repeat on both sides.",stopConditions:["Sharp pain","Radiating symptoms","Numbness or tingling"]}
+    {id:"neck1",name:"Chin Tucks",desc:"Strengthens deep neck flexors, corrects forward head posture",video:"7rnlAVhAK-8",tags:["Posture","Strengthening"],defaultReps:10,defaultSets:3,defaultHold:5,instructions:"Sit or stand tall. Gently draw your chin straight back, creating a double chin. Hold for the prescribed duration. Return to neutral. Keep your eyes level.",stopConditions:["Sharp or shooting pain down the arm","Dizziness or lightheadedness","Numbness or tingling in fingers","Worsening headache"]},
+    {id:"neck2",name:"Neck Isometric Exercises",desc:"Strengthens neck muscles without movement — safe for acute pain",video:"jly4Mp1yLvE",tags:["Strengthening","Isometric"],defaultReps:5,defaultSets:3,defaultHold:10,instructions:"Place your palm on your forehead and press gently while resisting with your neck muscles. Repeat for each direction: forward, backward, and both sides. No actual head movement should occur.",stopConditions:["Sharp pain in neck or shoulder","Radiating pain to arms","Dizziness","Increased headache"]},
+    {id:"neck3",name:"Upper Trapezius Stretch",desc:"Relieves neck and shoulder tension, reduces muscle spasm",video:"uwLcpgIqpnU",tags:["Stretching","Pain Relief"],defaultReps:3,defaultSets:2,defaultHold:30,instructions:"Sit tall. Tilt your head to one side, bringing the ear toward the shoulder. Gently apply pressure with your hand. Repeat on both sides.",stopConditions:["Sharp pain","Radiating pain","Dizziness or nausea","Numbness in arm or hand"]},
+    {id:"neck4",name:"Neck Range of Motion",desc:"Gentle movements to maintain or restore neck mobility",video:"U87fVxWszio",tags:["Mobility","Warm-up"],defaultReps:10,defaultSets:2,defaultHold:0,instructions:"Slowly turn head left and right, then tilt ear to each shoulder, then look up and down. Move only within a pain-free range.",stopConditions:["Dizziness or vertigo","Sharp pain","Crunching/grinding with pain","Visual disturbances"]},
+    {id:"neck5",name:"Levator Scapulae Stretch",desc:"Targets muscle connecting neck to shoulder blade — key for desk workers",video:"GSoXPJRnR6E",tags:["Stretching","Desk Relief"],defaultReps:3,defaultSets:2,defaultHold:30,instructions:"Turn head 45° to one side. Look down toward your armpit. Gently pull head forward with your hand. Repeat on both sides.",stopConditions:["Sharp pain","Radiating symptoms","Numbness or tingling"]}
   ]},
   shoulder:{label:"Shoulder",icon:"💪",exercises:[
-    {id:"sh1",name:"Pendulum Exercises",desc:"Gentle shoulder mobilization — ideal for frozen shoulder",video:"",tags:["Mobility","Gentle"],defaultReps:20,defaultSets:3,defaultHold:0,instructions:"Lean forward, supporting yourself with unaffected arm. Let affected arm hang freely. Gently swing in small circles, forward-back and side-to-side.",stopConditions:["Sharp catching pain","Feeling of shoulder slipping out","Significant swelling"]},
-    {id:"sh2",name:"Wall Slides / Finger Walking",desc:"Progressive shoulder flexion — improves overhead reach",video:"",tags:["Mobility","Progressive"],defaultReps:10,defaultSets:3,defaultHold:5,instructions:"Stand facing a wall. Walk fingers up as high as comfortable. Hold at top. Walk back down. Go higher each session.",stopConditions:["Sharp pain in shoulder joint","Pain that persists after stopping","Feeling of instability"]},
-    {id:"sh3",name:"External Rotation with Band",desc:"Strengthens rotator cuff — essential for shoulder stability",video:"",tags:["Strengthening","Rotator Cuff"],defaultReps:12,defaultSets:3,defaultHold:2,instructions:"Stand with elbow bent 90° and tucked to side. Hold a resistance band. Rotate forearm outward, keeping elbow pinned. Slowly return.",stopConditions:["Pain deep in shoulder","Clicking with pain","Weakness or inability to hold","Numbness in hand"]},
-    {id:"sh4",name:"Shoulder Blade Squeezes",desc:"Strengthens scapular stabilizers — corrects rounded shoulders",video:"",tags:["Posture","Strengthening"],defaultReps:15,defaultSets:3,defaultHold:5,instructions:"Sit or stand. Squeeze shoulder blades together as if holding a pencil between them. Hold, then release. Keep shoulders down.",stopConditions:["Pain between shoulder blades that worsens","Radiating pain to arms","Sharp cervical pain"]},
-    {id:"sh5",name:"Cross-Body Shoulder Stretch",desc:"Stretches posterior shoulder capsule and deltoid",video:"",tags:["Stretching","Flexibility"],defaultReps:3,defaultSets:2,defaultHold:30,instructions:"Bring one arm across your chest. Use the other hand to gently pull it closer. Feel stretch at back of shoulder. Repeat both sides.",stopConditions:["Sharp anterior shoulder pain","Pain at top of shoulder","Clicking or catching"]}
+    {id:"sh1",name:"Pendulum Exercises",desc:"Gentle shoulder mobilization — ideal for frozen shoulder",video:"2m0UZM7-yCw",tags:["Mobility","Gentle"],defaultReps:20,defaultSets:3,defaultHold:0,instructions:"Lean forward, supporting yourself with unaffected arm. Let affected arm hang freely. Gently swing in small circles, forward-back and side-to-side.",stopConditions:["Sharp catching pain","Feeling of shoulder slipping out","Significant swelling"]},
+    {id:"sh2",name:"Wall Slides / Finger Walking",desc:"Progressive shoulder flexion — improves overhead reach",video:"kuJjYd-rdww",tags:["Mobility","Progressive"],defaultReps:10,defaultSets:3,defaultHold:5,instructions:"Stand facing a wall. Walk fingers up as high as comfortable. Hold at top. Walk back down. Go higher each session.",stopConditions:["Sharp pain in shoulder joint","Pain that persists after stopping","Feeling of instability"]},
+    {id:"sh3",name:"External Rotation with Band",desc:"Strengthens rotator cuff — essential for shoulder stability",video:"_UvmPNGtlPM",tags:["Strengthening","Rotator Cuff"],defaultReps:12,defaultSets:3,defaultHold:2,instructions:"Stand with elbow bent 90° and tucked to side. Hold a resistance band. Rotate forearm outward, keeping elbow pinned. Slowly return.",stopConditions:["Pain deep in shoulder","Clicking with pain","Weakness or inability to hold","Numbness in hand"]},
+    {id:"sh4",name:"Shoulder Blade Squeezes",desc:"Strengthens scapular stabilizers — corrects rounded shoulders",video:"QN1oZVMMRjE",tags:["Posture","Strengthening"],defaultReps:15,defaultSets:3,defaultHold:5,instructions:"Sit or stand. Squeeze shoulder blades together as if holding a pencil between them. Hold, then release. Keep shoulders down.",stopConditions:["Pain between shoulder blades that worsens","Radiating pain to arms","Sharp cervical pain"]},
+    {id:"sh5",name:"Cross-Body Shoulder Stretch",desc:"Stretches posterior shoulder capsule and deltoid",video:"TCDA6qCp1FU",tags:["Stretching","Flexibility"],defaultReps:3,defaultSets:2,defaultHold:30,instructions:"Bring one arm across your chest. Use the other hand to gently pull it closer. Feel stretch at back of shoulder. Repeat both sides.",stopConditions:["Sharp anterior shoulder pain","Pain at top of shoulder","Clicking or catching"]}
   ]},
   upper_back:{label:"Upper Back",icon:"🔙",exercises:[
-    {id:"ub1",name:"Thoracic Extension over Roller",desc:"Mobilizes stiff thoracic spine — great for desk workers",video:"",tags:["Mobility","Desk Relief"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Place foam roller under upper back. Support head with hands. Gently extend backward over roller. Roll to different segments.",stopConditions:["Sharp pain in spine","Radiating pain to chest or arms","Numbness or tingling","Difficulty breathing"]},
-    {id:"ub2",name:"Cat-Cow Stretch",desc:"Rhythmic spinal mobilization — warms up entire spine",video:"",tags:["Mobility","Warm-up"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Hands and knees. Inhale: drop belly, lift head (Cow). Exhale: round back, tuck chin (Cat). Move smoothly with breath.",stopConditions:["Sharp localized pain","Wrist pain (modify to forearms)","Dizziness","Increased back pain after"]},
-    {id:"ub3",name:"Seated Thoracic Rotation",desc:"Improves rotational mobility of upper spine",video:"",tags:["Mobility","Rotation"],defaultReps:10,defaultSets:3,defaultHold:3,instructions:"Sit tall with arms crossed. Rotate upper body to one side, keeping hips forward. Hold, return. Repeat other side.",stopConditions:["Sharp spinal pain","Radiating pain to ribs","Numbness","Increased pain after"]},
-    {id:"ub4",name:"Prone Y-T-W Raises",desc:"Strengthens postural muscles of upper back",video:"",tags:["Strengthening","Posture"],defaultReps:8,defaultSets:3,defaultHold:3,instructions:"Lie face down. Lift arms into Y, then T, then W positions. Hold each. Thumbs pointing up throughout.",stopConditions:["Lower back pain","Sharp shoulder pain","Neck strain","Inability to maintain form"]}
+    {id:"ub1",name:"Thoracic Extension over Roller",desc:"Mobilizes stiff thoracic spine — great for desk workers",video:"9Y11Kc0E0og",tags:["Mobility","Desk Relief"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Place foam roller under upper back. Support head with hands. Gently extend backward over roller. Roll to different segments.",stopConditions:["Sharp pain in spine","Radiating pain to chest or arms","Numbness or tingling","Difficulty breathing"]},
+    {id:"ub2",name:"Cat-Cow Stretch",desc:"Rhythmic spinal mobilization — warms up entire spine",video:"Y-s5X4yKPCs",tags:["Mobility","Warm-up"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Hands and knees. Inhale: drop belly, lift head (Cow). Exhale: round back, tuck chin (Cat). Move smoothly with breath.",stopConditions:["Sharp localized pain","Wrist pain (modify to forearms)","Dizziness","Increased back pain after"]},
+    {id:"ub3",name:"Seated Thoracic Rotation",desc:"Improves rotational mobility of upper spine",video:"_71vJV2fZng",tags:["Mobility","Rotation"],defaultReps:10,defaultSets:3,defaultHold:3,instructions:"Sit tall with arms crossed. Rotate upper body to one side, keeping hips forward. Hold, return. Repeat other side.",stopConditions:["Sharp spinal pain","Radiating pain to ribs","Numbness","Increased pain after"]},
+    {id:"ub4",name:"Prone Y-T-W Raises",desc:"Strengthens postural muscles of upper back",video:"Yv6sUKOwOY8",tags:["Strengthening","Posture"],defaultReps:8,defaultSets:3,defaultHold:3,instructions:"Lie face down. Lift arms into Y, then T, then W positions. Hold each. Thumbs pointing up throughout.",stopConditions:["Lower back pain","Sharp shoulder pain","Neck strain","Inability to maintain form"]}
   ]},
   lower_back:{label:"Lower Back",icon:"⬇️",exercises:[
-    {id:"lb1",name:"Knee-to-Chest Stretch",desc:"Gently stretches lower back and decompresses lumbar spine",video:"",tags:["Stretching","Pain Relief"],defaultReps:5,defaultSets:3,defaultHold:20,instructions:"Lie on back, knees bent. Bring one knee toward chest, holding behind thigh. Hold. Switch legs. Then both together.",stopConditions:["Increased leg pain or sciatica","Sharp spinal pain","Numbness or tingling in legs","Loss of bladder/bowel control — seek emergency care"]},
-    {id:"lb2",name:"Pelvic Tilts",desc:"Activates core stabilizers and relieves lower back tension",video:"",tags:["Core","Stabilization"],defaultReps:15,defaultSets:3,defaultHold:5,instructions:"Lie on back, knees bent, feet flat. Flatten lower back against floor by tightening abs and tilting pelvis. Hold, release.",stopConditions:["Increased back pain","Radiating leg pain","Hip pain that worsens"]},
-    {id:"lb3",name:"Bird-Dog Exercise",desc:"Core and back stabilization — gold standard for lumbar rehab",video:"",tags:["Core","Strengthening","Balance"],defaultReps:10,defaultSets:3,defaultHold:5,instructions:"Hands and knees. Extend right arm forward and left leg backward simultaneously. Hold, keeping back flat. Switch sides.",stopConditions:["Sharp back pain","Loss of balance with pain","Radiating leg pain","Worsening symptoms after"]},
-    {id:"lb4",name:"McKenzie Press-Up",desc:"Centralizes disc pain — key exercise for disc herniation",video:"",tags:["Extension","Disc"],defaultReps:10,defaultSets:5,defaultHold:3,instructions:"Lie face down. Press upper body up, keeping hips on floor. Straighten elbows as far as comfortable. Pain should centralize (move toward spine).",stopConditions:["Pain spreading further into leg","Increased numbness in legs","Sharp increase in back pain","Any bowel/bladder changes"]},
-    {id:"lb5",name:"Bridges",desc:"Strengthens glutes and lower back — improves spinal support",video:"",tags:["Strengthening","Glutes"],defaultReps:12,defaultSets:3,defaultHold:5,instructions:"Lie on back, knees bent. Squeeze glutes, lift hips until body forms straight line from shoulders to knees. Hold, lower slowly.",stopConditions:["Sharp back pain","Hamstring cramping","Knee pain","Increased sciatica"]}
+    {id:"lb1",name:"Knee-to-Chest Stretch",desc:"Gently stretches lower back and decompresses lumbar spine",video:"Yd9wY25koVk",tags:["Stretching","Pain Relief"],defaultReps:5,defaultSets:3,defaultHold:20,instructions:"Lie on back, knees bent. Bring one knee toward chest, holding behind thigh. Hold. Switch legs. Then both together.",stopConditions:["Increased leg pain or sciatica","Sharp spinal pain","Numbness or tingling in legs","Loss of bladder/bowel control — seek emergency care"]},
+    {id:"lb2",name:"Pelvic Tilts",desc:"Activates core stabilizers and relieves lower back tension",video:"PJJO9PmXm90",tags:["Core","Stabilization"],defaultReps:15,defaultSets:3,defaultHold:5,instructions:"Lie on back, knees bent, feet flat. Flatten lower back against floor by tightening abs and tilting pelvis. Hold, release.",stopConditions:["Increased back pain","Radiating leg pain","Hip pain that worsens"]},
+    {id:"lb3",name:"Bird-Dog Exercise",desc:"Core and back stabilization — gold standard for lumbar rehab",video:"xEDnlOxeJH4",tags:["Core","Strengthening","Balance"],defaultReps:10,defaultSets:3,defaultHold:5,instructions:"Hands and knees. Extend right arm forward and left leg backward simultaneously. Hold, keeping back flat. Switch sides.",stopConditions:["Sharp back pain","Loss of balance with pain","Radiating leg pain","Worsening symptoms after"]},
+    {id:"lb4",name:"McKenzie Press-Up",desc:"Centralizes disc pain — key exercise for disc herniation",video:"clfpWjqVP6U",tags:["Extension","Disc"],defaultReps:10,defaultSets:5,defaultHold:3,instructions:"Lie face down. Press upper body up, keeping hips on floor. Straighten elbows as far as comfortable. Pain should centralize (move toward spine).",stopConditions:["Pain spreading further into leg","Increased numbness in legs","Sharp increase in back pain","Any bowel/bladder changes"]},
+    {id:"lb5",name:"Bridges",desc:"Strengthens glutes and lower back — improves spinal support",video:"PhTDzR0TpZs",tags:["Strengthening","Glutes"],defaultReps:12,defaultSets:3,defaultHold:5,instructions:"Lie on back, knees bent. Squeeze glutes, lift hips until body forms straight line from shoulders to knees. Hold, lower slowly.",stopConditions:["Sharp back pain","Hamstring cramping","Knee pain","Increased sciatica"]}
   ]},
   hip:{label:"Hip",icon:"🦴",exercises:[
-    {id:"hip1",name:"Hip Flexor Stretch",desc:"Releases tight hip flexors — essential for prolonged sitting",video:"",tags:["Stretching","Flexibility"],defaultReps:3,defaultSets:2,defaultHold:30,instructions:"Kneel on one knee, other foot in front. Push hips forward gently. Keep trunk upright. Hold, breathe. Switch sides.",stopConditions:["Sharp groin pain","Catching or locking in hip","Pain in kneecap","Numbness in thigh"]},
-    {id:"hip2",name:"Clamshells",desc:"Strengthens hip abductors and external rotators",video:"",tags:["Strengthening","Stability"],defaultReps:15,defaultSets:3,defaultHold:2,instructions:"Lie on side, knees bent 45°. Keep feet together, open top knee like a clamshell. Don't let pelvis roll. Slowly close.",stopConditions:["Sharp hip or groin pain","Clicking with pain","Lower back pain during exercise"]},
-    {id:"hip3",name:"Piriformis Stretch",desc:"Relieves sciatica-like symptoms",video:"",tags:["Stretching","Sciatic Relief"],defaultReps:3,defaultSets:2,defaultHold:30,instructions:"Lie on back. Cross affected leg over opposite knee (figure-4). Pull uncrossed leg toward chest. Feel deep stretch in buttock.",stopConditions:["Increased sciatic pain down leg","Sharp hip joint pain","Numbness or tingling in foot"]},
-    {id:"hip4",name:"Standing Hip Abduction",desc:"Strengthens outer hip — improves walking stability",video:"",tags:["Strengthening","Balance"],defaultReps:12,defaultSets:3,defaultHold:2,instructions:"Stand holding chair. Lift one leg straight out to side. Don't lean. Slowly lower. Keep toes pointing forward.",stopConditions:["Hip joint pain","Loss of balance","Lower back pain","Groin pain"]}
+    {id:"hip1",name:"Hip Flexor Stretch",desc:"Releases tight hip flexors — essential for prolonged sitting",video:"tsGPYSQbZx4",tags:["Stretching","Flexibility"],defaultReps:3,defaultSets:2,defaultHold:30,instructions:"Kneel on one knee, other foot in front. Push hips forward gently. Keep trunk upright. Hold, breathe. Switch sides.",stopConditions:["Sharp groin pain","Catching or locking in hip","Pain in kneecap","Numbness in thigh"]},
+    {id:"hip2",name:"Clamshells",desc:"Strengthens hip abductors and external rotators",video:"O2KPabIoPPk",tags:["Strengthening","Stability"],defaultReps:15,defaultSets:3,defaultHold:2,instructions:"Lie on side, knees bent 45°. Keep feet together, open top knee like a clamshell. Don't let pelvis roll. Slowly close.",stopConditions:["Sharp hip or groin pain","Clicking with pain","Lower back pain during exercise"]},
+    {id:"hip3",name:"Piriformis Stretch",desc:"Relieves sciatica-like symptoms",video:"-g0nuyTHMrI",tags:["Stretching","Sciatic Relief"],defaultReps:3,defaultSets:2,defaultHold:30,instructions:"Lie on back. Cross affected leg over opposite knee (figure-4). Pull uncrossed leg toward chest. Feel deep stretch in buttock.",stopConditions:["Increased sciatic pain down leg","Sharp hip joint pain","Numbness or tingling in foot"]},
+    {id:"hip4",name:"Standing Hip Abduction",desc:"Strengthens outer hip — improves walking stability",video:"qBqKuEQl9sI",tags:["Strengthening","Balance"],defaultReps:12,defaultSets:3,defaultHold:2,instructions:"Stand holding chair. Lift one leg straight out to side. Don't lean. Slowly lower. Keep toes pointing forward.",stopConditions:["Hip joint pain","Loss of balance","Lower back pain","Groin pain"]}
   ]},
   knee:{label:"Knee",icon:"🦵",exercises:[
-    {id:"kn1",name:"Straight Leg Raises",desc:"Strengthens quads without bending knee — safe for most conditions",video:"",tags:["Strengthening","Quad"],defaultReps:15,defaultSets:3,defaultHold:5,instructions:"Lie on back, one knee bent, other leg straight. Tighten thigh, lift straight leg 12 inches. Hold, lower slowly.",stopConditions:["Sharp knee pain","Hip pain","Lower back pain","Significant swelling after"]},
-    {id:"kn2",name:"Wall Sits",desc:"Isometric quad strengthening — builds endurance",video:"",tags:["Strengthening","Isometric"],defaultReps:5,defaultSets:3,defaultHold:15,instructions:"Back against wall. Slide down to 45-60° knee bend. Hold. Knees above ankles, not past toes.",stopConditions:["Sharp knee pain","Knee giving way","Pain behind kneecap","Increased swelling"]},
-    {id:"kn3",name:"Hamstring Curls (Standing)",desc:"Strengthens hamstrings — important for knee stability",video:"",tags:["Strengthening","Hamstring"],defaultReps:12,defaultSets:3,defaultHold:2,instructions:"Stand holding chair. Bend one knee, bringing heel toward buttock. Slowly lower. Add ankle weights for progression.",stopConditions:["Pain behind knee","Cramping that doesn't resolve","Knee instability or locking"]},
-    {id:"kn4",name:"Quad Sets",desc:"Isometric quad activation — first-line after knee injury/surgery",video:"",tags:["Activation","Post-Surgery"],defaultReps:10,defaultSets:5,defaultHold:10,instructions:"Sit with leg straight. Place rolled towel under knee. Press knee down into towel by tightening thigh. Hold, release.",stopConditions:["Increased swelling","Sharp joint pain","Inability to activate muscle"]},
-    {id:"kn5",name:"Step-Ups",desc:"Functional strengthening — mimics stair climbing",video:"",tags:["Functional","Strengthening"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Stand before a step (15-20cm). Step up with affected leg, straighten fully, step back down slowly. Use railing if needed.",stopConditions:["Knee giving way","Sharp pain going up or down","Significant swelling afterward","Loss of balance"]}
+    {id:"kn1",name:"Straight Leg Raises",desc:"Strengthens quads without bending knee — safe for most conditions",video:"Ka19yzAlIGY",tags:["Strengthening","Quad"],defaultReps:15,defaultSets:3,defaultHold:5,instructions:"Lie on back, one knee bent, other leg straight. Tighten thigh, lift straight leg 12 inches. Hold, lower slowly.",stopConditions:["Sharp knee pain","Hip pain","Lower back pain","Significant swelling after"]},
+    {id:"kn2",name:"Wall Sits",desc:"Isometric quad strengthening — builds endurance",video:"cWTZ8Am1Ee0",tags:["Strengthening","Isometric"],defaultReps:5,defaultSets:3,defaultHold:15,instructions:"Back against wall. Slide down to 45-60° knee bend. Hold. Knees above ankles, not past toes.",stopConditions:["Sharp knee pain","Knee giving way","Pain behind kneecap","Increased swelling"]},
+    {id:"kn3",name:"Hamstring Curls (Standing)",desc:"Strengthens hamstrings — important for knee stability",video:"oWu8RxtWdGE",tags:["Strengthening","Hamstring"],defaultReps:12,defaultSets:3,defaultHold:2,instructions:"Stand holding chair. Bend one knee, bringing heel toward buttock. Slowly lower. Add ankle weights for progression.",stopConditions:["Pain behind knee","Cramping that doesn't resolve","Knee instability or locking"]},
+    {id:"kn4",name:"Quad Sets",desc:"Isometric quad activation — first-line after knee injury/surgery",video:"au62CidApd0",tags:["Activation","Post-Surgery"],defaultReps:10,defaultSets:5,defaultHold:10,instructions:"Sit with leg straight. Place rolled towel under knee. Press knee down into towel by tightening thigh. Hold, release.",stopConditions:["Increased swelling","Sharp joint pain","Inability to activate muscle"]},
+    {id:"kn5",name:"Step-Ups",desc:"Functional strengthening — mimics stair climbing",video:"wfhXnLILqdk",tags:["Functional","Strengthening"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Stand before a step (15-20cm). Step up with affected leg, straighten fully, step back down slowly. Use railing if needed.",stopConditions:["Knee giving way","Sharp pain going up or down","Significant swelling afterward","Loss of balance"]}
   ]},
   ankle:{label:"Ankle / Foot",icon:"🦶",exercises:[
-    {id:"ank1",name:"Ankle Alphabet",desc:"Full ROM exercise — great for sprains and stiffness",video:"",tags:["Mobility","Recovery"],defaultReps:2,defaultSets:3,defaultHold:0,instructions:"Sit with leg extended. Using big toe as a pen, trace each letter of the alphabet in the air.",stopConditions:["Sharp ankle pain","Significant swelling increase","Instability or giving way"]},
-    {id:"ank2",name:"Calf Raises",desc:"Strengthens calf muscles and Achilles tendon",video:"",tags:["Strengthening","Achilles"],defaultReps:15,defaultSets:3,defaultHold:2,instructions:"Stand hip-width apart, holding wall. Rise onto toes, lifting heels high. Hold. Lower slowly (3 seconds down).",stopConditions:["Sharp Achilles tendon pain","Cramping that doesn't resolve","Ankle joint pain","Increased swelling"]},
-    {id:"ank3",name:"Towel Scrunches",desc:"Strengthens intrinsic foot muscles — helps plantar fasciitis",video:"",tags:["Strengthening","Plantar Fascia"],defaultReps:15,defaultSets:3,defaultHold:0,instructions:"Sit with feet on towel on floor. Scrunch towel toward you using only toes. Spread toes and repeat.",stopConditions:["Increased plantar fascia pain","Cramping in arch","Pain in toes"]},
-    {id:"ank4",name:"Single Leg Balance",desc:"Proprioception training — prevents re-injury",video:"",tags:["Balance","Proprioception"],defaultReps:5,defaultSets:3,defaultHold:30,instructions:"Stand on affected foot near wall. Maintain balance. Progress: eyes open → eyes closed → unstable surface.",stopConditions:["Ankle giving way repeatedly","Sharp pain","Significant swelling","Inability to bear weight"]}
+    {id:"ank1",name:"Ankle Alphabet",desc:"Full ROM exercise — great for sprains and stiffness",video:"YTVZUMuEKPA",tags:["Mobility","Recovery"],defaultReps:2,defaultSets:3,defaultHold:0,instructions:"Sit with leg extended. Using big toe as a pen, trace each letter of the alphabet in the air.",stopConditions:["Sharp ankle pain","Significant swelling increase","Instability or giving way"]},
+    {id:"ank2",name:"Calf Raises",desc:"Strengthens calf muscles and Achilles tendon",video:"U4UaKKEFODc",tags:["Strengthening","Achilles"],defaultReps:15,defaultSets:3,defaultHold:2,instructions:"Stand hip-width apart, holding wall. Rise onto toes, lifting heels high. Hold. Lower slowly (3 seconds down).",stopConditions:["Sharp Achilles tendon pain","Cramping that doesn't resolve","Ankle joint pain","Increased swelling"]},
+    {id:"ank3",name:"Towel Scrunches",desc:"Strengthens intrinsic foot muscles — helps plantar fasciitis",video:"dVDMUuWtX00",tags:["Strengthening","Plantar Fascia"],defaultReps:15,defaultSets:3,defaultHold:0,instructions:"Sit with feet on towel on floor. Scrunch towel toward you using only toes. Spread toes and repeat.",stopConditions:["Increased plantar fascia pain","Cramping in arch","Pain in toes"]},
+    {id:"ank4",name:"Single Leg Balance",desc:"Proprioception training — prevents re-injury",video:"Dtgh2_LFkBQ",tags:["Balance","Proprioception"],defaultReps:5,defaultSets:3,defaultHold:30,instructions:"Stand on affected foot near wall. Maintain balance. Progress: eyes open → eyes closed → unstable surface.",stopConditions:["Ankle giving way repeatedly","Sharp pain","Significant swelling","Inability to bear weight"]}
   ]},
   wrist:{label:"Wrist / Hand",icon:"✋",exercises:[
-    {id:"wr1",name:"Wrist Flexor & Extensor Stretches",desc:"Relieves forearm tension — essential for carpal tunnel",video:"",tags:["Stretching","RSI Relief"],defaultReps:3,defaultSets:3,defaultHold:30,instructions:"Extend arm forward. Flexor stretch: pull fingers back. Extensor stretch: push hand down. Do both directions.",stopConditions:["Sharp wrist pain","Increased tingling or numbness","Pain shooting up forearm"]},
-    {id:"wr2",name:"Grip Strengthening",desc:"Builds grip strength for daily function",video:"",tags:["Strengthening","Grip"],defaultReps:15,defaultSets:3,defaultHold:5,instructions:"Squeeze stress ball or rolled towel as hard as comfortable. Hold. Release slowly. Also practice finger spreads against rubber band.",stopConditions:["Wrist joint pain","Finger joint swelling","Increased carpal tunnel symptoms","Thumb pain"]},
-    {id:"wr3",name:"Tendon Gliding Exercises",desc:"Promotes smooth tendon movement — prevents adhesions",video:"",tags:["Mobility","Nerve"],defaultReps:10,defaultSets:3,defaultHold:3,instructions:"Start with fingers straight. Move through: straight → hook fist → full fist → tabletop → straight fist → straight. Hold each.",stopConditions:["Locking or triggering of fingers","Sharp tendon pain","Increased swelling","New numbness"]}
+    {id:"wr1",name:"Wrist Flexor & Extensor Stretches",desc:"Relieves forearm tension — essential for carpal tunnel",video:"Q5G916yCyF0",tags:["Stretching","RSI Relief"],defaultReps:3,defaultSets:3,defaultHold:30,instructions:"Extend arm forward. Flexor stretch: pull fingers back. Extensor stretch: push hand down. Do both directions.",stopConditions:["Sharp wrist pain","Increased tingling or numbness","Pain shooting up forearm"]},
+    {id:"wr2",name:"Grip Strengthening",desc:"Builds grip strength for daily function",video:"qGaFpQP1n9o",tags:["Strengthening","Grip"],defaultReps:15,defaultSets:3,defaultHold:5,instructions:"Squeeze stress ball or rolled towel as hard as comfortable. Hold. Release slowly. Also practice finger spreads against rubber band.",stopConditions:["Wrist joint pain","Finger joint swelling","Increased carpal tunnel symptoms","Thumb pain"]},
+    {id:"wr3",name:"Tendon Gliding Exercises",desc:"Promotes smooth tendon movement — prevents adhesions",video:"grbacaaEwjg",tags:["Mobility","Nerve"],defaultReps:10,defaultSets:3,defaultHold:3,instructions:"Start with fingers straight. Move through: straight → hook fist → full fist → tabletop → straight fist → straight. Hold each.",stopConditions:["Locking or triggering of fingers","Sharp tendon pain","Increased swelling","New numbness"]}
   ]},
   elbow:{label:"Elbow",icon:"💪",exercises:[
-    {id:"el1",name:"Tyler Twist (Eccentric Wrist Extension)",desc:"Gold standard for tennis elbow rehab",video:"",tags:["Strengthening","Tennis Elbow"],defaultReps:15,defaultSets:3,defaultHold:0,instructions:"Hold FlexBar or resistance bar. Extend affected wrist at top. Slowly lower by allowing wrist to flex under resistance. Key is slow eccentric phase.",stopConditions:["Sharp elbow pain during exercise","Pain persisting >2 hours after","Swelling or warmth at elbow","Numbness in hand"]},
-    {id:"el2",name:"Supination / Pronation with Weight",desc:"Strengthens forearm rotators",video:"",tags:["Strengthening","Forearm"],defaultReps:12,defaultSets:3,defaultHold:0,instructions:"Hold light dumbbell vertically. Rest forearm on table, hand over edge. Slowly rotate palm-up and palm-down.",stopConditions:["Elbow pain that worsens","Wrist pain","Loss of grip during exercise"]},
-    {id:"el3",name:"Bicep Curl with Slow Negative",desc:"Strengthens elbow flexors with eccentric control",video:"",tags:["Strengthening","Progressive"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Hold light weight. Curl up for 2 seconds, then lower very slowly for 4-5 seconds. Start with comfortable weight.",stopConditions:["Sharp elbow pain","Bicep tendon pain","Tingling in forearm or hand"]}
+    {id:"el1",name:"Tyler Twist (Eccentric Wrist Extension)",desc:"Gold standard for tennis elbow rehab",video:"vgQfdASutpg",tags:["Strengthening","Tennis Elbow"],defaultReps:15,defaultSets:3,defaultHold:0,instructions:"Hold FlexBar or resistance bar. Extend affected wrist at top. Slowly lower by allowing wrist to flex under resistance. Key is slow eccentric phase.",stopConditions:["Sharp elbow pain during exercise","Pain persisting >2 hours after","Swelling or warmth at elbow","Numbness in hand"]},
+    {id:"el2",name:"Supination / Pronation with Weight",desc:"Strengthens forearm rotators",video:"JqkJGiYDAEA",tags:["Strengthening","Forearm"],defaultReps:12,defaultSets:3,defaultHold:0,instructions:"Hold light dumbbell vertically. Rest forearm on table, hand over edge. Slowly rotate palm-up and palm-down.",stopConditions:["Elbow pain that worsens","Wrist pain","Loss of grip during exercise"]},
+    {id:"el3",name:"Bicep Curl with Slow Negative",desc:"Strengthens elbow flexors with eccentric control",video:"s3myFH0kx7M",tags:["Strengthening","Progressive"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Hold light weight. Curl up for 2 seconds, then lower very slowly for 4-5 seconds. Start with comfortable weight.",stopConditions:["Sharp elbow pain","Bicep tendon pain","Tingling in forearm or hand"]}
+  ]},
+  core:{label:"Core / Abdomen",icon:"🎯",exercises:[
+    {id:"co1",name:"Forearm Plank",desc:"Builds core endurance and spinal stability",video:"pvIjsG5Svck",tags:["Core","Stabilization"],defaultReps:3,defaultSets:3,defaultHold:20,instructions:"On forearms and toes, body in straight line from head to heels. Engage core, don't let hips sag or pike. Hold steady, breathe normally.",stopConditions:["Lower back pain","Shoulder pain","Inability to maintain form","Dizziness"]},
+    {id:"co2",name:"Dead Bug Exercise",desc:"Safe core activation — protects the spine while strengthening",video:"g_BYB0R-4Ws",tags:["Core","Stabilization","Rehab"],defaultReps:10,defaultSets:3,defaultHold:3,instructions:"Lie on back, arms up, knees bent 90°. Slowly extend opposite arm and leg toward floor while keeping lower back pressed down. Return and switch sides.",stopConditions:["Lower back arching off floor","Hip flexor pain","Neck strain"]},
+    {id:"co3",name:"Abdominal Bracing",desc:"Foundational core activation — teaches spinal protection",video:"J_2ImNPjxtc",tags:["Core","Foundation","Rehab"],defaultReps:10,defaultSets:3,defaultHold:10,instructions:"Lie on back, knees bent. Tighten all abdominal muscles as if bracing for a punch, without sucking in. Hold while breathing normally.",stopConditions:["Breath holding (should breathe normally)","Lower back pain","Abdominal cramping"]},
+    {id:"co4",name:"Side Plank",desc:"Strengthens obliques and lateral core stability",video:"N_s9em1xTqU",tags:["Core","Obliques","Balance"],defaultReps:3,defaultSets:2,defaultHold:15,instructions:"Lie on side, forearm on floor, elbow under shoulder. Lift hips until body forms straight line. Hold. Modify: knees bent on floor for easier version.",stopConditions:["Shoulder pain","Lower back pain","Loss of balance","Neck strain"]}
+  ]},
+  chest:{label:"Chest",icon:"🫁",exercises:[
+    {id:"ch1",name:"Doorway Pectoral Stretch",desc:"Opens tight chest muscles — essential for rounded posture",video:"B9uY01NoqBg",tags:["Stretching","Posture"],defaultReps:3,defaultSets:2,defaultHold:30,instructions:"Stand in doorway, forearms on frame at 90°. Step one foot forward and lean through until stretch is felt across chest. Keep back straight.",stopConditions:["Sharp shoulder pain","Numbness in arms or hands","Pain in sternum","Clicking in shoulder"]},
+    {id:"ch2",name:"Wall Push-Ups",desc:"Gentle chest and arm strengthening — safe for most patients",video:"wIPJvBQs7RA",tags:["Strengthening","Functional"],defaultReps:12,defaultSets:3,defaultHold:0,instructions:"Stand arm's length from wall, hands shoulder-width apart. Slowly bend elbows to bring chest toward wall. Push back. Keep body straight.",stopConditions:["Shoulder pain","Wrist pain","Chest pain or tightness","Shortness of breath"]},
+    {id:"ch3",name:"Chest Expansion Stretch",desc:"Opens chest and improves breathing capacity",video:"NePr1XKRTLU",tags:["Stretching","Breathing","Posture"],defaultReps:5,defaultSets:3,defaultHold:15,instructions:"Stand tall, clasp hands behind back. Squeeze shoulder blades together and lift hands away from body. Open chest and breathe deeply.",stopConditions:["Sharp shoulder pain","Numbness in hands","Dizziness","Chest pain"]},
+    {id:"ch4",name:"Seated Chest Press with Band",desc:"Strengthens chest muscles with controlled resistance",video:"XNKiTR1-Sb4",tags:["Strengthening","Resistance"],defaultReps:12,defaultSets:3,defaultHold:2,instructions:"Sit upright, wrap band behind back, hold ends at chest level. Press arms forward, extending elbows. Slowly return. Keep core engaged.",stopConditions:["Shoulder pain","Chest pain or tightness","Band snapping discomfort","Shortness of breath"]}
+  ]},
+  balance:{label:"Balance / Gait",icon:"🚶",exercises:[
+    {id:"bal1",name:"Tandem Walking (Heel-to-Toe)",desc:"Improves dynamic balance and gait stability",video:"z_GKdFf3qv4",tags:["Balance","Gait","Fall Prevention"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Walk in a straight line placing heel directly in front of opposite toe. Arms out to sides for balance. Walk near a wall for safety. 10 steps = 1 rep.",stopConditions:["Repeated loss of balance","Dizziness","Ankle pain","Fear of falling (modify with wall support)"]},
+    {id:"bal2",name:"Sit-to-Stand Exercise",desc:"Functional leg strengthening — key for elderly independence",video:"ITv-_BkcrD0",tags:["Functional","Strengthening","Fall Prevention"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Sit on sturdy chair, feet flat. Lean forward slightly, stand up using legs (minimize arm use). Slowly sit back down with control. Progress: arms crossed on chest.",stopConditions:["Knee pain","Dizziness on standing","Loss of balance","Hip pain"]},
+    {id:"bal3",name:"Single Leg Stance",desc:"Static balance training — foundational for fall prevention",video:"Dtgh2_LFkBQ",tags:["Balance","Proprioception"],defaultReps:5,defaultSets:3,defaultHold:30,instructions:"Stand near wall for safety. Lift one foot off floor. Maintain balance. Progress: eyes open → eyes closed → soft surface.",stopConditions:["Repeated falls","Ankle giving way","Dizziness","Severe balance difficulty"]},
+    {id:"bal4",name:"Heel-Toe Raises",desc:"Strengthens ankle stabilizers and improves standing balance",video:"jbh9Wzt2Lfk",tags:["Balance","Ankle","Strengthening"],defaultReps:12,defaultSets:3,defaultHold:2,instructions:"Stand holding chair. Rise onto toes (calf raise), hold. Then rock back onto heels, lifting toes. Alternate smoothly.",stopConditions:["Ankle pain","Loss of balance","Calf cramping","Foot pain"]}
+  ]},
+  breathing:{label:"Breathing",icon:"🌬️",exercises:[
+    {id:"br1",name:"Diaphragmatic Breathing",desc:"Activates diaphragm — reduces anxiety, improves lung capacity",video:"9jpchJcKivk",tags:["Breathing","Relaxation","Post-COVID"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Lie on back or sit comfortably. Place one hand on chest, other on belly. Breathe in through nose — belly should rise, chest stays still. Exhale slowly through mouth.",stopConditions:["Dizziness or lightheadedness","Chest pain","Increased shortness of breath","Tingling in hands or face (hyperventilation)"]},
+    {id:"br2",name:"Pursed Lip Breathing",desc:"Slows breathing rate — essential for COPD and respiratory rehab",video:"7kpJ0QlRss4",tags:["Breathing","COPD","Respiratory"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Inhale slowly through nose for 2 counts. Purse lips as if blowing a candle. Exhale slowly through pursed lips for 4 counts. Exhalation should be twice as long as inhalation.",stopConditions:["Dizziness","Chest tightness","Worsening breathlessness","Fatigue"]},
+    {id:"br3",name:"Deep Breathing with Arm Raises",desc:"Combines breathing with movement — expands chest capacity",video:"-7-CAFhJn78",tags:["Breathing","Mobility","Post-Surgical"],defaultReps:10,defaultSets:3,defaultHold:3,instructions:"Sit or stand tall. Inhale deeply while raising arms overhead. Hold at top for 3 seconds. Exhale slowly while lowering arms. Coordinate breath with movement.",stopConditions:["Shoulder pain with arm raise","Dizziness","Chest pain","Increased shortness of breath"]},
+    {id:"br4",name:"Incentive Spirometry",desc:"Post-surgical lung expansion — prevents pneumonia",video:"jbdRAU5uqwg",tags:["Post-Surgical","Lung Expansion"],defaultReps:10,defaultSets:1,defaultHold:5,instructions:"Sit upright. Place mouthpiece in mouth and seal lips. Inhale slowly and deeply, raising the indicator. Hold breath for 5 seconds at top. Exhale normally. Rest between breaths.",stopConditions:["Dizziness","Pain at surgical site","Coughing that won't stop","Chest pain"]}
+  ]},
+  tmj:{label:"TMJ / Jaw",icon:"😮",exercises:[
+    {id:"tj1",name:"Jaw Opening Stretch",desc:"Improves mouth opening range — relieves TMJ stiffness",video:"SbJZXG4fsd4",tags:["TMJ","Mobility","Pain Relief"],defaultReps:10,defaultSets:3,defaultHold:5,instructions:"Place tongue on roof of mouth behind front teeth. Slowly open mouth as wide as comfortable while keeping tongue in place. Hold, then close slowly. Do not force.",stopConditions:["Jaw clicking with pain","Sharp joint pain","Locking of jaw","Ear pain that worsens"]},
+    {id:"tj2",name:"Jaw Lateral Movement",desc:"Improves side-to-side jaw mobility",video:"EM18snVgV_c",tags:["TMJ","Mobility"],defaultReps:10,defaultSets:3,defaultHold:3,instructions:"Place a thin object (tongue depressor) between front teeth. Slowly move jaw side to side. Keep movements controlled and within pain-free range.",stopConditions:["Jaw clicking with pain","Sharp pain in TMJ","Locking","Headache worsening"]},
+    {id:"tj3",name:"Chin Tuck with Jaw Opening",desc:"Combined neck-jaw exercise — addresses posture-related TMJ pain",video:"ofJZP02m97U",tags:["TMJ","Posture","Combined"],defaultReps:10,defaultSets:3,defaultHold:5,instructions:"Sit tall. Perform a chin tuck (draw chin straight back). While holding the tuck, slowly open and close mouth. This retrains proper jaw mechanics.",stopConditions:["Neck pain","Jaw locking","Dizziness","Increased headache"]}
+  ]},
+  warmup:{label:"Whole Body / Warm-up",icon:"🏃",exercises:[
+    {id:"wu1",name:"Standing March in Place",desc:"Gentle cardiovascular warm-up — safe for all fitness levels",video:"u1gmWFvEluM",tags:["Warm-up","Cardio","Gentle"],defaultReps:30,defaultSets:2,defaultHold:0,instructions:"Stand tall, march in place lifting knees to comfortable height. Swing arms naturally. Start slow, gradually increase pace. 30 steps = 1 set.",stopConditions:["Chest pain or tightness","Severe shortness of breath","Dizziness","Joint pain"]},
+    {id:"wu2",name:"Arm Circles",desc:"Warms up shoulder joints and upper body",video:"3STTSi_jdHk",tags:["Warm-up","Shoulder","Mobility"],defaultReps:15,defaultSets:2,defaultHold:0,instructions:"Stand with arms out to sides at shoulder height. Make small circles, gradually increasing size. Do forward circles, then reverse direction.",stopConditions:["Shoulder pain","Dizziness","Numbness in arms"]},
+    {id:"wu3",name:"Standing Trunk Rotation",desc:"Mobilizes spine and warms up core",video:"PX_tIQQIWu0",tags:["Warm-up","Mobility","Core"],defaultReps:10,defaultSets:2,defaultHold:0,instructions:"Stand with feet shoulder-width apart. Rotate upper body left and right, letting arms swing naturally. Keep hips facing forward. Move smoothly, not jerking.",stopConditions:["Sharp back pain","Radiating pain","Dizziness","Hip pain"]},
+    {id:"wu4",name:"Full Body Stretching Routine",desc:"Complete stretching sequence — ideal for session start or end",video:"mDOAEQt7rVo",tags:["Stretching","Full Body","Cool-down"],defaultReps:1,defaultSets:1,defaultHold:0,instructions:"Follow the guided stretching routine: neck rolls → shoulder stretches → side bends → hamstring stretch → quad stretch → calf stretch. Hold each 15-30 seconds. Breathe deeply throughout.",stopConditions:["Sharp pain in any area","Dizziness","Joint instability","Muscle spasm"]}
+  ]},
+  pranayama:{label:"Pranayama",icon:"🧘",exercises:[
+    {id:"pr1",name:"Anulom Vilom (Alternate Nostril Breathing)",desc:"Balances nervous system, calms mind — foundational pranayama",video:"Nhw92icsQ1A",tags:["Pranayama","Calming","Stress Relief"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Sit comfortably with spine erect. Close right nostril with thumb, inhale through left. Close left nostril with ring finger, exhale through right. Inhale through right, close, exhale through left. This is one cycle.",stopConditions:["Dizziness or lightheadedness","Headache","Nausea","Shortness of breath","Anxiety increase"]},
+    {id:"pr2",name:"Kapalbhati (Skull Shining Breath)",desc:"Energizing breath — improves digestion and mental clarity",video:"52TOhE94fEg",tags:["Pranayama","Energizing","Detox"],defaultReps:30,defaultSets:3,defaultHold:0,instructions:"Sit tall. Take a deep breath in. Exhale forcefully through nose by contracting abdominal muscles sharply. Inhalation happens passively. Start with 30 breaths per round, rest between rounds.",stopConditions:["Dizziness","Abdominal pain","Hernia (avoid entirely)","Pregnancy (avoid entirely)","High blood pressure (avoid or do very gently)","Headache"]},
+    {id:"pr3",name:"Bhramari (Bee Breathing)",desc:"Deeply calming — reduces anxiety, headaches, and insomnia",video:"Zqbrw5FtdKg",tags:["Pranayama","Calming","Sleep"],defaultReps:7,defaultSets:3,defaultHold:0,instructions:"Sit comfortably, close eyes. Place index fingers on ear cartilage (Shanmukhi Mudra optional). Inhale deeply. Exhale making a steady humming sound like a bee. Feel the vibration in head and chest.",stopConditions:["Ear pain","Dizziness","Increased anxiety","Headache worsening"]},
+    {id:"pr4",name:"Ujjayi (Ocean Breath)",desc:"Warming breath — builds focus, used during yoga practice",video:"GryOvhcnRcw",tags:["Pranayama","Warming","Focus"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Sit tall. Slightly constrict the back of your throat. Inhale slowly through nose — you should hear a gentle ocean/wave sound. Exhale through nose with same constriction. Keep breath smooth and even.",stopConditions:["Throat pain or irritation","Dizziness","Headache","Feeling of suffocation"]},
+    {id:"pr5",name:"Sheetali (Cooling Breath)",desc:"Cools the body — relieves heat, thirst, and pitta imbalance",video:"fpXGc7XtBEw",tags:["Pranayama","Cooling","Pitta"],defaultReps:10,defaultSets:3,defaultHold:0,instructions:"Sit comfortably. Roll tongue into a tube (or use Sheetkari if unable — teeth together, inhale through gap). Inhale through rolled tongue. Close mouth, exhale slowly through nose.",stopConditions:["Excessive cold sensation","Throat irritation","Low blood pressure symptoms","Asthma aggravation (avoid in cold weather)"]}
+  ]},
+  relaxation:{label:"Relaxation & Meditation",icon:"🧘‍♀️",exercises:[
+    {id:"rx1",name:"Progressive Muscle Relaxation",desc:"Systematic tension-release — proven technique for stress and pain",video:"5q3K-6HvQIk",tags:["Relaxation","Stress Relief","Pain Management"],defaultReps:1,defaultSets:1,defaultHold:0,instructions:"Lie down or sit comfortably. Starting from feet, tense each muscle group for 5-7 seconds, then release completely for 15-20 seconds. Progress upward: feet → calves → thighs → abdomen → hands → arms → shoulders → face. Notice the contrast between tension and relaxation.",stopConditions:["Muscle cramping","Increased pain in injured area (skip that area)","Anxiety increase","Dizziness"]},
+    {id:"rx2",name:"Body Scan Meditation",desc:"Mindful awareness of body sensations — reduces chronic pain",video:"6iDKF-TrAfE",tags:["Meditation","Pain Management","Mindfulness"],defaultReps:1,defaultSets:1,defaultHold:0,instructions:"Lie on back, eyes closed. Bring attention slowly from toes to head, noticing sensations in each area without judgment. Spend 30 seconds on each body part. If mind wanders, gently return focus. Total duration: 10-15 minutes.",stopConditions:["Falling asleep (sit upright if drowsy)","Increased anxiety or emotional distress","Physical discomfort from lying position"]},
+    {id:"rx3",name:"Shavasana (Corpse Pose)",desc:"Deep relaxation — activates parasympathetic nervous system",video:"Mc-38vuwE1Y",tags:["Yoga","Deep Relaxation","Recovery"],defaultReps:1,defaultSets:1,defaultHold:0,instructions:"Lie on back, legs slightly apart, arms away from body with palms up. Close eyes. Relax every part of the body consciously. Breathe naturally. Let go of all effort. Remain for 5-15 minutes. Roll to right side before slowly sitting up.",stopConditions:["Back pain (place bolster under knees)","Neck discomfort (use thin pillow)","Falling asleep is acceptable during recovery"]},
+    {id:"rx4",name:"Yoga Nidra (Yogic Sleep)",desc:"Guided deep relaxation — one session equals hours of rest",video:"_noquwycq78",tags:["Yoga","Deep Relaxation","Sleep","Stress Relief"],defaultReps:1,defaultSets:1,defaultHold:0,instructions:"Lie in Shavasana. Follow the guided audio. Set a Sankalpa (positive intention). Rotate awareness through body parts as instructed. Remain still and awake throughout. Duration: 15-30 minutes. Do not skip the gentle awakening phase at the end.",stopConditions:["Emotional overwhelm (open eyes, ground yourself)","Physical discomfort (adjust position)","If consistently falling asleep, try sitting reclined"]}
   ]}
 };
 
@@ -576,216 +624,4 @@ function openAddExercise(regionKey) {
 function addExercise() {
   const region = document.getElementById('newExRegion').value;
   const name = document.getElementById('newExName').value.trim();
-  if (!name) { toast('Please enter exercise name'); return; }
-  const id = 'cex_' + (nextCustomId++);
-  const vidUrl = document.getElementById('newExVideo').value.trim();
-  const vid = ytId(vidUrl);
-  const ex = {
-    id: id, region: region, name: name,
-    desc: document.getElementById('newExDesc').value.trim() || '',
-    video: vid || '',
-    _vurl: vid ? ytLink(vid, vidUrl) : '',
-    tags: document.getElementById('newExTags').value.split(',').map(t => t.trim()).filter(Boolean),
-    defaultReps: parseInt(document.getElementById('newExReps').value) || 10,
-    defaultSets: parseInt(document.getElementById('newExSets').value) || 3,
-    defaultHold: parseInt(document.getElementById('newExHold').value) || 0,
-    instructions: document.getElementById('newExInstr').value.trim() || 'Perform as demonstrated in the video.',
-    stopConditions: document.getElementById('newExStop').value.split('\n').map(s => s.trim()).filter(Boolean)
-  };
-  if (ex.stopConditions.length === 0) ex.stopConditions = ['Sharp pain', 'Dizziness', 'Numbness or tingling'];
-  customExercises[id] = ex;
-  if (vid) vlib[id] = { videoId: vid, videoUrl: ex._vurl };
-  saveAll();
-  rebuildDB();
-  renderGrid();
-  if (curStep === 3) renderEx();
-  closeMo('addExMo');
-  toast(`Added "${name}"!`);
-  // Reopen Video Library so user can continue adding or set URLs
-  setTimeout(openVideoLibrary, 300);
-}
-
-function deleteRegion(key) {
-  const reg = customRegions[key];
-  if (!reg) { toast('Cannot delete built-in region'); return; }
-  if (!confirm(`Delete "${reg.label}" and all its custom exercises?`)) return;
-  // Remove custom exercises in this region
-  for (const [id, ex] of Object.entries(customExercises)) {
-    if (ex.region === key) { delete customExercises[id]; delete vlib[id]; delete selEx[id]; }
-  }
-  delete customRegions[key];
-  selParts = selParts.filter(p => p !== key);
-  saveAll(); rebuildDB(); renderGrid();
-  if (curStep === 3) renderEx();
-  toast(`Deleted "${reg.label}"`);
-}
-
-function deleteExercise(id) {
-  const ex = customExercises[id];
-  if (!ex) { toast('Cannot delete built-in exercise'); return; }
-  if (!confirm(`Delete "${ex.name}"?`)) return;
-  delete customExercises[id]; delete vlib[id]; delete selEx[id];
-  saveAll(); rebuildDB();
-  if (curStep === 3) renderEx();
-  toast(`Deleted "${ex.name}"`);
-}
-
-// ===== VIDEO LIBRARY =====
-function openVideoLibrary() {
-  const c = document.getElementById('vlibContent');
-  let h = '';
-  for (const [k, r] of Object.entries(DB)) {
-    const isCustomReg = !!customRegions[k];
-    h += `<div class="vls"><h4 style="display:flex;align-items:center;justify-content:space-between">${r.icon} ${r.label}${isCustomReg ? '<button onclick="deleteRegion(\'' + k + '\')" style="font-size:10px;background:#ffebee;color:#c62828;border:1px solid #ef9a9a;padding:2px 8px;border-radius:4px;cursor:pointer;font-weight:600" title="Delete region">✕</button>' : ''}</h4>`;
-    if (r.exercises.length === 0) {
-      h += `<div style="text-align:center;padding:12px;color:var(--txt2);font-size:12px">No exercises yet</div>`;
-    }
-    r.exercises.forEach(ex => {
-      const s = vlib[ex.id];
-      const url = (s && s.videoUrl) || ex._vurl || (ex.video ? 'https://www.youtube.com/watch?v=' + ex.video : '');
-      const has = !!(s && s.videoId) || !!ex.video;
-      const isCustomEx = !!customExercises[ex.id];
-      h += `<div class="vlr"><label>${ex.name}</label><input type="text" id="vl-${ex.id}" placeholder="YouTube URL..." value="${url}"><span class="vs">${has ? '✅' : '⬜'}</span><button class="vsr" onclick="searchYT('${ex.name.replace(/'/g,"\\'")}')">Search</button>${isCustomEx ? '<button onclick="deleteExercise(\'' + ex.id + '\')" style="font-size:10px;background:#ffebee;color:#c62828;border:1px solid #ef9a9a;padding:2px 6px;border-radius:4px;cursor:pointer;font-weight:600;flex-shrink:0" title="Delete">✕</button>' : ''}</div>`;
-    });
-    h += `<button onclick="closeVlib();setTimeout(()=>openAddExercise('${k}'),200)" style="width:100%;padding:6px;margin-top:4px;border:1.5px dashed var(--pri);background:var(--pri-l);color:var(--pri);border-radius:6px;font-size:11px;font-weight:700;cursor:pointer">+ Add Exercise to ${r.label}</button></div>`;
-  }
-  h += `<button onclick="closeVlib();setTimeout(openAddRegion,200)" style="width:100%;padding:10px;margin-top:10px;border:2px dashed var(--pri);background:var(--pri-l);color:var(--pri);border-radius:10px;font-size:13px;font-weight:700;cursor:pointer">+ Add New Body Region</button>`;
-  c.innerHTML = h;
-  openMo('vlibMo');
-}
-function closeVlib() { closeMo('vlibMo'); }
-function saveVlib() {
-  let n = 0;
-  for (const r of Object.values(DB)) {
-    r.exercises.forEach(ex => {
-      const inp = document.getElementById('vl-' + ex.id);
-      if (!inp) return;
-      const raw = inp.value.trim();
-      const vid = ytId(raw);
-      if (vid) { vlib[ex.id] = { videoId: vid, videoUrl: ytLink(vid, raw) }; ex.video = vid; ex._vurl = vlib[ex.id].videoUrl; n++; }
-      else if (!raw) { delete vlib[ex.id]; ex.video = ''; ex._vurl = ''; }
-    });
-  }
-  saveAll();
-  renderGrid();
-  if (curStep === 3) renderEx();
-  closeVlib();
-  toast(`Saved ${n} video links!`);
-}
-
-// ===== PREVIEW =====
-function renderPreview() {
-  const c = document.getElementById('preview');
-  const pN = document.getElementById('pName').value || 'Patient';
-  const pA = document.getElementById('pAge').value;
-  const pD = document.getElementById('pDiag').value;
-  const pNt = document.getElementById('pNotes').value;
-  const dr = document.getElementById('drName').value;
-  const dt = document.getElementById('rxDate').value;
-  const ids = Object.keys(selEx);
-  if (!ids.length) { c.innerHTML = '<div class="vid-ph"><div class="ic" style="font-size:40px">📋</div>No exercises selected</div>'; return; }
-  let h = `<div class="pcard"><div class="phdr"><h2>Exercise Prescription</h2><p>AVN Arogya Ayurvedic Hospital — Physiotherapy Dept.</p><p style="margin-top:8px"><strong>${pN}</strong>${pA ? ' | ' + pA : ''}${pD ? '<br>' + pD : ''}</p><p style="font-size:11px;margin-top:3px">By: ${dr} | ${dt}</p></div>${pNt ? '<div class="ibox" style="margin-bottom:14px"><h4>Special Instructions</h4><p>' + pNt + '</p></div>' : ''}`;
-  ids.forEach((id, i) => {
-    const ex = findEx(id); const cfg = selEx[id]; const reg = findRegion(id);
-    const vid = cfg.videoId || ex.video; const has = !!vid;
-    const dname = cfg.displayName || ex.name;
-    h += `<div class="pex"><h3>${i+1}. ${dname} <span style="font-size:11px;color:var(--txt2)">(${reg.label})</span></h3><div class="meta"><strong>${cfg.reps} reps</strong> x <strong>${cfg.sets} sets</strong>${cfg.hold > 0 ? ' | Hold: <strong>' + cfg.hold + 's</strong>' : ''} | <strong>${freqLabel(cfg.frequency)}</strong></div><p style="font-size:12px;color:var(--txt2);margin-bottom:5px">${ex.instructions}</p>${cfg.notes ? '<p style="font-size:12px;color:#1565c0;margin-bottom:5px"><strong>Note:</strong> ' + cfg.notes + '</p>' : ''}${has ? '<a href="' + (cfg.videoUrl || ex._vurl || 'https://www.youtube.com/watch?v=' + vid) + '" target="_blank" style="display:inline-flex;align-items:center;gap:5px;background:#f00;color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;margin-bottom:4px">▶ Watch Video</a>' : ''}<div class="pstop"><strong>⚠ Stop if:</strong> ${(ex.stopConditions||[]).join(' • ')}</div></div>`;
-  });
-  h += `</div><div class="gprec"><h3>⚠ General Precautions</h3><ul><li>Perform within pain-free range only</li><li>Do not hold your breath</li><li>Stop if sharp pain, dizziness, or numbness</li><li>Apply ice 15 min if soreness develops</li><li>Consult therapist before increasing intensity</li><li>Warm up with 5 min gentle walking</li></ul></div><div class="btn-grp"><button class="btn btn-w btn-blk" onclick="openMo('shareMo')">📤 Share Exercise Plan</button></div>`;
-  c.innerHTML = h;
-}
-
-// ===== NAVIGATION =====
-function goTo(s) { if (s <= curStep + 1) setStep(s); }
-function setStep(s) {
-  document.querySelectorAll('.scr').forEach(x => x.classList.remove('active'));
-  document.getElementById('s' + s).classList.add('active');
-  document.querySelectorAll('.step').forEach((x, i) => { x.classList.remove('active', 'done'); if (i + 1 < s) x.classList.add('done'); if (i + 1 === s) x.classList.add('active'); });
-  curStep = s;
-  document.getElementById('prevBtn').style.display = s > 1 ? '' : 'none';
-  document.getElementById('nextBtn').textContent = s === 4 ? '📤 Share' : 'Next →';
-  if (s === 3) renderEx();
-  if (s === 4) renderPreview();
-}
-function next() {
-  if (curStep === 1) { if (!document.getElementById('pName').value.trim()) { toast('Enter patient name'); return; } setStep(2); }
-  else if (curStep === 2) { if (!selParts.length) { toast('Select at least one region'); return; } setStep(3); }
-  else if (curStep === 3) { if (!Object.keys(selEx).length) { toast('Select at least one exercise'); return; } setStep(4); }
-  else if (curStep === 4) openMo('shareMo');
-}
-function prev() { if (curStep > 1) setStep(curStep - 1); }
-
-// ===== SHARING =====
-function buildText() {
-  const pN = document.getElementById('pName').value || 'Patient';
-  const pD = document.getElementById('pDiag').value;
-  const dt = document.getElementById('rxDate').value;
-  const dr = document.getElementById('drName').value;
-  let t = `*Exercise Prescription — AVN Arogya Ayurvedic Hospital*\n*Patient:* ${pN}\n`;
-  if (pD) t += `*Condition:* ${pD}\n`;
-  t += `*Date:* ${dt}\n\n`;
-  Object.keys(selEx).forEach((id, i) => {
-    const ex = findEx(id); const cfg = selEx[id]; const reg = findRegion(id);
-    const vid = cfg.videoId || ex.video; const dname = cfg.displayName || ex.name;
-    t += `*${i+1}. ${dname}* (${reg.label})\n   ${cfg.reps} reps x ${cfg.sets} sets`;
-    if (cfg.hold > 0) t += ` | Hold: ${cfg.hold}s`;
-    t += ` | ${freqLabel(cfg.frequency)}\n`;
-    if (vid) t += `   Video: ${cfg.videoUrl || ex._vurl || 'https://www.youtube.com/watch?v=' + vid}\n`;
-    if (cfg.notes) t += `   Note: ${cfg.notes}\n`;
-    t += `   Stop if: ${(ex.stopConditions||['Sharp pain'])[0]}\n\n`;
-  });
-  t += `_Prescribed by: ${dr}_\n_Perform within pain-free range. Stop if sharp pain/dizziness/numbness._`;
-  return t;
-}
-
-function shareWA() {
-  const url = 'https://wa.me/?text=' + encodeURIComponent(buildText());
-  try { const w = window.open(url, '_blank'); if (!w || w.closed) location.href = url; } catch(e) { location.href = url; }
-  closeMo('shareMo'); toast('Opening WhatsApp...');
-}
-
-function fbCopy(text) {
-  const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px'; document.body.appendChild(ta); ta.focus(); ta.select();
-  let ok = false; try { ok = document.execCommand('copy'); } catch(e) {} document.body.removeChild(ta); return ok;
-}
-function copyText() {
-  const t = buildText().replace(/\*/g, '');
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(t).then(() => { toast('Copied!'); closeMo('shareMo'); }).catch(() => { if (fbCopy(t)) { toast('Copied!'); } else { toast('Could not copy — try Download instead'); } closeMo('shareMo'); });
-  } else { if (fbCopy(t)) toast('Copied!'); else toast('Could not copy'); closeMo('shareMo'); }
-}
-
-function genHTML() {
-  const pN = document.getElementById('pName').value || 'Patient';
-  const pA = document.getElementById('pAge').value;
-  const pD = document.getElementById('pDiag').value;
-  const pNt = document.getElementById('pNotes').value;
-  const dr = document.getElementById('drName').value;
-  const dt = document.getElementById('rxDate').value;
-  let exH = '';
-  Object.keys(selEx).forEach((id, i) => {
-    const ex = findEx(id); const cfg = selEx[id]; const reg = findRegion(id);
-    const vid = cfg.videoId || ex.video; const has = !!vid;
-    const dname = cfg.displayName || ex.name;
-    const vurl = cfg.videoUrl || ex._vurl || (vid ? 'https://www.youtube.com/watch?v=' + vid : '');
-    exH += `<div style="background:#fff;border-radius:12px;margin:12px 16px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.06)"><h3 style="color:#184825;font-size:16px;margin:0 0 8px">${i+1}. ${dname} <span style="font-size:12px;color:#888">(${reg.label})</span></h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px"><div style="background:#e8f3eb;padding:8px 12px;border-radius:8px;text-align:center"><div style="font-size:11px;color:#888;text-transform:uppercase">Reps</div><div style="font-size:18px;font-weight:700;color:#184825">${cfg.reps}</div></div><div style="background:#e8f3eb;padding:8px 12px;border-radius:8px;text-align:center"><div style="font-size:11px;color:#888;text-transform:uppercase">Sets</div><div style="font-size:18px;font-weight:700;color:#184825">${cfg.sets}</div></div>${cfg.hold > 0 ? '<div style="background:#e8f3eb;padding:8px 12px;border-radius:8px;text-align:center"><div style="font-size:11px;color:#888;text-transform:uppercase">Hold</div><div style="font-size:18px;font-weight:700;color:#184825">' + cfg.hold + 's</div></div>' : ''}<div style="background:#e8f3eb;padding:8px 12px;border-radius:8px;text-align:center"><div style="font-size:11px;color:#888;text-transform:uppercase">Frequency</div><div style="font-size:14px;font-weight:700;color:#184825">${freqLabel(cfg.frequency)}</div></div></div><p style="font-size:13px;color:#555;margin-bottom:8px">${ex.instructions}</p>${cfg.notes ? '<p style="font-size:13px;color:#1565c0;margin-bottom:8px"><strong>Note:</strong> ' + cfg.notes + '</p>' : ''}${has ? '<a href="' + vurl + '" target="_blank" style="display:block;position:relative;border-radius:10px;overflow:hidden;margin-bottom:8px;text-decoration:none;background:#000"><img src="https://img.youtube.com/vi/' + vid + '/hqdefault.jpg" style="width:100%;display:block;opacity:.85" alt="Video"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;background:rgba(255,0,0,.85);border-radius:50%;display:flex;align-items:center;justify-content:center"><div style="border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff;margin-left:3px"></div></div><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;padding:10px;font-size:13px;font-weight:600">Tap to watch on YouTube</div></a>' : ''}<div style="background:#fff3e0;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13px"><strong style="color:#c62828">⚠ Stop if:</strong> ${(ex.stopConditions||[]).join(' • ')}</div></div>`;
-  });
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Exercise Plan — ${pN}</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f5f7f5;color:#212121}</style></head><body><div style="background:linear-gradient(135deg,#184825,#0f2e18);color:#fff;padding:24px;text-align:center;border-radius:0 0 20px 20px"><h1 style="font-size:22px;margin-bottom:4px">Your Exercise Plan</h1><p style="opacity:.85;font-size:14px">AVN Arogya Ayurvedic Hospital — Physiotherapy</p><p style="margin-top:12px;font-size:16px;font-weight:600">${pN}${pA ? ' | ' + pA : ''}</p>${pD ? '<p style="font-size:13px;opacity:.85;margin-top:4px">' + pD + '</p>' : ''}<p style="font-size:12px;opacity:.7;margin-top:8px">By: ${dr} | ${dt}</p></div>${pNt ? '<div style="background:#e3f2fd;border:1px solid #90caf9;border-radius:12px;padding:14px;margin:12px 16px"><strong style="color:#1565c0">Instructions:</strong> <span style="color:#0d47a1;font-size:13px">' + pNt + '</span></div>' : ''}${exH}<div style="background:#ffebee;border-radius:12px;padding:16px;margin:12px 16px"><h3 style="color:#c62828;font-size:15px;margin-bottom:8px">⚠ General Precautions</h3><ul style="padding-left:18px;font-size:13px"><li>Perform within pain-free range only</li><li>Do not hold your breath</li><li>Stop if sharp pain, dizziness, or numbness</li><li>Apply ice 15 min if soreness develops</li><li>Consult therapist before increasing intensity</li><li>Warm up with 5 min gentle walking</li></ul></div><div style="text-align:center;padding:20px;font-size:12px;color:#888"><p>AVN Arogya Ayurvedic Hospital — NABH Accredited</p></div></body></html>`;
-}
-
-function dlHTML() {
-  const b = new Blob([genHTML()], { type: 'text/html' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(b);
-  a.download = `Exercise-Plan-${(document.getElementById('pName').value || 'Patient').replace(/\s+/g, '-')}.html`;
-  a.click(); URL.revokeObjectURL(a.href);
-  closeMo('shareMo'); toast('Downloaded!');
-}
-
-function printPlan() {
-  const w = window.open('', '_blank'); w.document.write(genHTML()); w.document.close();
-  setTimeout(() => w.print(), 500); closeMo('shareMo');
-}
-</script>
-</body>
-</html>
+  if (!name) { 
